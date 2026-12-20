@@ -1,6 +1,6 @@
 # TTP — sito web
 
-**Technology. Tailored. Progress.**
+**TTP — Trust the Process.**
 Sito di TTP, studio indipendente di sviluppo digitale: siti web, software su misura, AI e automazione.
 
 ## Avvio locale
@@ -26,8 +26,10 @@ npm start
 npm run build:pages   # export statico in ./out, servito da /webTTP/
 ```
 
-Il contenuto di `out/` va pubblicato sul branch `gh-pages` (Settings → Pages → "Deploy from a branch",
-branch `gh-pages`, cartella `/ (root)`). Indirizzo: https://gleon-ttp.github.io/webTTP/
+La pubblicazione è automatica: a ogni merge (o push) su `main` il workflow
+`.github/workflows/deploy-pages.yml` ricostruisce il sito e aggiorna il branch `gh-pages`,
+che GitHub Pages serve su https://gleon-ttp.github.io/webTTP/ (Settings → Pages → "Deploy from a branch",
+branch `gh-pages`, cartella `/ (root)`). Si può anche avviare a mano dalla scheda Actions.
 
 Nella versione statica non c'è server: il modulo contatti valida i dati ma avvisa che l'invio non è attivo.
 Per l'invio reale serve un hosting con Node (es. Vercel) e le variabili descritte sotto.
@@ -58,8 +60,9 @@ src/
 
 ## Il marchio
 
-Due T e una P costruite su un'unica linea superiore. Un taglio obliquo separa le due traverse
-("Tailored"); la seconda T condivide l'asta con la P, la cui curva è nel colore accento ("Progress").
+TTP significa **Trust the Process**. Due T e una P costruite su un'unica linea superiore: un taglio
+obliquo separa la prima T ("Trust") dal resto; la seconda T e la P condividono la stessa asta e formano
+un'unica struttura ("the Process"), con la curva della P nel colore accento.
 La geometria è in `src/lib/mark.ts` su una griglia di 48 unità con tratto 7: usare sempre quella.
 
 Colori: fondo `#0B0D12`, superficie `#151922`, testo `#F5F7FA` / `#A7AFBD`, accento `#3678FF`.

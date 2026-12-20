@@ -1,6 +1,8 @@
 export const site = {
   name: "TTP",
-  statement: "Technology. Tailored. Progress.",
+  statement: "Trust the Process.",
+  /** What the three letters stand for. */
+  meaning: "Trust the Process",
   description:
     "TTP è uno studio indipendente di sviluppo digitale: siti web, software su misura, integrazioni AI e automazioni per aziende e professionisti.",
   /** Set NEXT_PUBLIC_SITE_URL to the production domain before publishing. */

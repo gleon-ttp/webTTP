@@ -7,7 +7,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "TTP — Technology. Tailored. Progress.",
+    name: "TTP — Trust the Process.",
     short_name: "TTP",
     start_url: `${base}/`,
     display: "standalone",

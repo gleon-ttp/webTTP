@@ -1,9 +1,10 @@
 /**
  * TTP monogram geometry — single source of truth for the SVG logo and the 3D hero.
  *
- * Concept: two T's and a P built on one continuous top line. A slanted cut
- * separates the two crossbars (the "tailored" cut); the second T shares its
- * stem with the P. Three letters, one connected structure.
+ * TTP = Trust the Process.
+ * Concept: two T's and a P built on one top line. A slanted cut separates the
+ * first T ("Trust") from the rest; the second T and the P share one stem and
+ * read as a single connected structure ("the Process").
  *
  * Coordinates live on a 48-unit grid with a 7-unit stroke.
  */

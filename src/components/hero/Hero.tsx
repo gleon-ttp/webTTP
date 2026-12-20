@@ -42,7 +42,12 @@ export function Hero() {
       scene?.setScroll(-rect.top / Math.max(rect.height, 1));
     };
     const ro = new ResizeObserver(() => scene?.resize());
-    const io = new IntersectionObserver(([entry]) => scene?.setActive(entry.isIntersecting), { threshold: 0 });
+    // On phones, pause the 3D once it is mostly off-screen so scrolling the next section stays at full frame rate.
+    const minVisible = lowPower ? 0.5 : 0;
+    const io = new IntersectionObserver(
+      ([entry]) => scene?.setActive(entry.isIntersecting && entry.intersectionRatio >= minVisible),
+      { threshold: [0, 0.5] },
+    );
 
     // Load three.js after first paint so it never blocks the headline.
     const idle = (cb: () => void) => {
@@ -161,8 +166,8 @@ export function Hero() {
       >
         <div className="flex items-center justify-between gap-6 border-t border-line py-5 text-sm text-ink-3">
           <p>
-            <span className="text-ink-2">Technology.</span> <span className="text-ink-2">Tailored.</span>{" "}
-            <span className="text-accent-soft">Progress.</span>
+            <span className="text-ink">TTP</span> <span aria-hidden>—</span> <span className="text-ink-2">Trust the</span>{" "}
+            <span className="text-accent-soft">Process.</span>
           </p>
           <p className="hidden md:block">Studio indipendente di sviluppo digitale</p>
         </div>

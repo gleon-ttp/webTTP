@@ -33,15 +33,17 @@ function shapesFromPath(d: string) {
 export function createMarkScene(container: HTMLElement, opts: SceneOptions): MarkScene | null {
   let renderer: THREE.WebGLRenderer;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: !opts.lowPower, alpha: true, powerPreference: "high-performance" });
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
   } catch {
     return null;
   }
-  const maxDpr = opts.lowPower ? 1.25 : 1.75;
+  // Render at the screen's real density so the mark stays crisp. On phones the canvas is
+  // small, so even 3x screens stay cheap; large desktop canvases are capped at 2x.
+  const maxDpr = opts.lowPower ? 3 : 2;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.15;
   renderer.domElement.setAttribute("aria-hidden", "true");
   renderer.domElement.style.display = "block";
   container.appendChild(renderer.domElement);
@@ -52,12 +54,16 @@ export function createMarkScene(container: HTMLElement, opts: SceneOptions): Mar
 
   // Image-based lighting from a procedural room, kept dim so the metal reads dark.
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.02).texture;
   scene.environment = envTex;
 
-  const key = new THREE.DirectionalLight(0xffffff, 1.4);
+  const key = new THREE.DirectionalLight(0xffffff, 2.2);
   key.position.set(30, 40, 60);
   scene.add(key);
+  // Raking light from above: catches the bevels so every edge of the mark reads sharply.
+  const top = new THREE.DirectionalLight(0xdfe8ff, 1.6);
+  top.position.set(-10, 80, 20);
+  scene.add(top);
   const rim = new THREE.DirectionalLight(0x3678ff, 6);
   rim.position.set(-60, 20, -30);
   scene.add(rim);
@@ -66,20 +72,20 @@ export function createMarkScene(container: HTMLElement, opts: SceneOptions): Mar
   scene.add(under);
 
   const metal = new THREE.MeshPhysicalMaterial({
-    color: 0x1b2130,
-    metalness: 0.92,
-    roughness: 0.3,
+    color: 0x262e40,
+    metalness: 0.9,
+    roughness: 0.22,
     clearcoat: 1,
-    clearcoatRoughness: 0.18,
-    envMapIntensity: 0.85,
+    clearcoatRoughness: 0.08,
+    envMapIntensity: 1.15,
   });
   const accentMetal = new THREE.MeshPhysicalMaterial({
-    color: 0x2a5bd6,
-    metalness: 0.75,
-    roughness: 0.26,
+    color: 0x3270f0,
+    metalness: 0.7,
+    roughness: 0.2,
     clearcoat: 1,
-    clearcoatRoughness: 0.12,
-    envMapIntensity: 1,
+    clearcoatRoughness: 0.06,
+    envMapIntensity: 1.1,
   });
   const cutMaterial = new THREE.MeshBasicMaterial({ color: 0x5b93ff, transparent: true, opacity: 0 });
 
@@ -89,8 +95,8 @@ export function createMarkScene(container: HTMLElement, opts: SceneOptions): Mar
     bevelEnabled: true,
     bevelThickness: 0.9,
     bevelSize: 0.55,
-    bevelSegments: opts.lowPower ? 2 : 5,
-    curveSegments: opts.lowPower ? 16 : 40,
+    bevelSegments: 6,
+    curveSegments: 64,
   };
 
   // Mark is authored in SVG space (y down). Root flips y and recentres it.

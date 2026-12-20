@@ -4,7 +4,7 @@ import { MARK_P, MARK_T1, MARK_T2, MARK_VIEWBOX } from "@/lib/mark";
 /** Generated at build time (also required by the static GitHub Pages export). */
 export const dynamic = "force-static";
 
-export const alt = "TTP — Technology. Tailored. Progress.";
+export const alt = "TTP — Trust the Process.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -39,7 +39,7 @@ export default function OgImage() {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#A7AFBD" }}>
           <span>Siti web · Software su misura · AI e automazione</span>
-          <span style={{ color: "#3678FF" }}>Technology. Tailored. Progress.</span>
+          <span style={{ color: "#3678FF" }}>Trust the Process.</span>
         </div>
       </div>
     ),
