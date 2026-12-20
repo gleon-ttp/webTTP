@@ -84,7 +84,8 @@ export function Contact() {
   const set = <K extends keyof ContactPayload>(k: K, v: ContactPayload[K]) => {
     const next = { ...data, [k]: v };
     setData(next);
-    if (touched[k]) setErrors(validateContact(next));
+    // Always revalidate: errors are only displayed for touched fields, and stale ones must not linger.
+    setErrors(validateContact(next));
   };
   const blur = (k: keyof ContactPayload) => {
     setTouched((t) => ({ ...t, [k]: true }));
@@ -103,6 +104,12 @@ export function Contact() {
         first === "projectType" ? 'input[name="projectType"]' : `[name="${first}"]`,
       );
       el?.focus();
+      return;
+    }
+    // Static builds (e.g. GitHub Pages preview) have no server: say so instead of pretending to send.
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "1") {
+      setStatus("not_configured");
+      requestAnimationFrame(() => statusRef.current?.focus());
       return;
     }
     setStatus("sending");

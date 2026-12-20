@@ -1,6 +1,9 @@
 import { ImageResponse } from "next/og";
 import { MARK_P, MARK_T1, MARK_T2, MARK_VIEWBOX } from "@/lib/mark";
 
+/** Generated at build time (also required by the static GitHub Pages export). */
+export const dynamic = "force-static";
+
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 

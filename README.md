@@ -20,6 +20,18 @@ npm run build
 npm start
 ```
 
+## Anteprima su GitHub Pages
+
+```bash
+npm run build:pages   # export statico in ./out, servito da /webTTP/
+```
+
+Il contenuto di `out/` va pubblicato sul branch `gh-pages` (Settings → Pages → "Deploy from a branch",
+branch `gh-pages`, cartella `/ (root)`). Indirizzo: https://gleon-ttp.github.io/webTTP/
+
+Nella versione statica non c'è server: il modulo contatti valida i dati ma avvisa che l'invio non è attivo.
+Per l'invio reale serve un hosting con Node (es. Vercel) e le variabili descritte sotto.
+
 ## Stack
 
 - Next.js 16 (App Router) + React 19 + TypeScript
