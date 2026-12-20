@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+
+Host: https://gleon-ttp.github.io/webTTP
+Sitemap: https://gleon-ttp.github.io/webTTP/sitemap.xml

@@ -1,0 +1,67 @@
+1:"$Sreact.fragment"
+2:"/webTTP/_next/static/chunks/0dv_vhx__glg0.js"
+3:I[30824,["$2"],"Providers"]
+4:"/webTTP/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:"/webTTP/_next/static/chunks/0g52nvcsl_2z8.js"
+7:"/webTTP/_next/static/chunks/04je07c9a2md2.js"
+8:"/webTTP/_next/static/chunks/08jgt38hkukl-.js"
+9:I[16868,["$2","$6","$7","$8"],"default"]
+a:I[37457,["$4"],"default"]
+b:"/webTTP/_next/static/chunks/363d04bty2pop.js"
+c:"/webTTP/_next/static/chunks/34oadu35rm2wa.js"
+d:I[2971,["$2","$b","$c","$8","$7"],"Header"]
+e:I[22016,["$2","$b","$c","$8","$7"],""]
+1c:"ViewportBoundary"
+1d:I[97367,["$4"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$4"],"$1e"]
+20:"$Sreact.suspense"
+:HL["/webTTP/_next/static/chunks/35rff3g17a2dz.css","style"]
+10:X
+13:X
+13:C
+14:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","$Ld",null,{}],["$","main",null,{"id":"contenuto","className":"wrap flex min-h-[100svh] flex-col justify-center pt-[var(--header-h)]","children":[["$","svg",null,{"viewBox":"5.25 2 44 44","className":"h-14 w-14","aria-hidden":true,"fill":"currentColor","children":[["$","path",null,{"d":"M6 6H20.75L22.75 13H17.5V42H10.5V13H6Z"}],["$","path",null,{"d":"M22.25 6H38V13H33.5V42H26.5V13H24.25Z"}],["$","path",null,{"d":"M38 6A10.5 10.5 0 0 1 38 27H33.5V20H38A3.5 3.5 0 0 0 38 13Z","fill":"var(--color-accent)"}]]}],["$","h1",null,{"className":"display mt-10 text-[clamp(2.6rem,6vw,5.5rem)]","children":["Questa pagina ",["$","br",null,{}],["$","span",null,{"className":"text-ink-2","children":"non esiste."}]]}],["$","p",null,{"className":"mt-6 max-w-[40ch] text-ink-2","children":"Il link potrebbe essere errato o la pagina è stata spostata."}],"$L15"]}]],["$L16","$L17","$L18","$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$10"}}]]
+11:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@12","v":"$13","s":"$10"},"c":"$Q14"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/webTTP/_next/static/chunks/35rff3g17a2dz.css","precedence":"next"}],["$","script","script-0",{"src":"/webTTP/_next/static/chunks/0dv_vhx__glg0.js","async":true}]],["$","html",null,{"lang":"it","className":"_CSDRq_variable Zz-jia_variable","children":["$","body",null,{"children":[["$","a",null,{"href":"#contenuto","className":"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-bg","children":"Vai al contenuto"}],["$","$L3",null,{"children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L9",null,{"children":["$","$La",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/webTTP/_next/static/chunks/0g52nvcsl_2z8.js","async":true}],["$","script","script-1",{"src":"/webTTP/_next/static/chunks/04je07c9a2md2.js","async":true}],["$","script","script-2",{"src":"/webTTP/_next/static/chunks/08jgt38hkukl-.js","async":true}]],"notFound":[[["$","$Ld",null,{}],["$","main",null,{"id":"contenuto","className":"wrap flex min-h-[100svh] flex-col justify-center pt-[var(--header-h)]","children":[["$","svg",null,{"viewBox":"5.25 2 44 44","className":"h-14 w-14","aria-hidden":true,"fill":"currentColor","children":[["$","path",null,{"d":"M6 6H20.75L22.75 13H17.5V42H10.5V13H6Z"}],["$","path",null,{"d":"M22.25 6H38V13H33.5V42H26.5V13H24.25Z"}],["$","path",null,{"d":"M38 6A10.5 10.5 0 0 1 38 27H33.5V20H38A3.5 3.5 0 0 0 38 13Z","fill":"var(--color-accent)"}]]}],["$","h1",null,{"className":"display mt-10 text-[clamp(2.6rem,6vw,5.5rem)]","children":["Questa pagina ",["$","br",null,{}],["$","span",null,{"className":"text-ink-2","children":"non esiste."}]]}],["$","p",null,{"className":"mt-6 max-w-[40ch] text-ink-2","children":"Il link potrebbe essere errato o la pagina è stata spostata."}],["$","div",null,{"className":"mt-10","children":["$","$Le",null,{"className":"group relative inline-flex h-12 items-center gap-3 overflow-hidden rounded-full pl-6 pr-5 text-[0.95rem] font-semibold transition-[color,border-color,transform] duration-500 ease-[var(--ease-out-expo)] active:scale-[0.98] bg-ink text-bg hover:text-white ","href":"/","children":[["$","span",null,{"aria-hidden":true,"className":"absolute inset-0 -z-0 translate-y-full rounded-full bg-accent transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-y-0"}],["$","span",null,{"className":"relative","children":"Torna alla home"}],["$","span",null,{"className":"relative flex h-5 w-5 items-center justify-center overflow-hidden","children":[["$","svg",null,{"viewBox":"0 0 16 16","className":"h-4 w-4 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-5","aria-hidden":true,"fill":"none","stroke":"currentColor","strokeWidth":"1.6","children":["$","path",null,{"d":"M3 8h10M9 4l4 4-4 4","strokeLinecap":"round","strokeLinejoin":"round"}]}],["$","svg",null,{"viewBox":"0 0 16 16","className":"absolute h-4 w-4 -translate-x-5 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-0","aria-hidden":true,"fill":"none","stroke":"currentColor","strokeWidth":"1.6","children":["$","path",null,{"d":"M3 8h10M9 4l4 4-4 4","strokeLinecap":"round","strokeLinejoin":"round"}]}]]}]]}]}]]}]],[]]}]}]]}]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0b0d12"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"TTP — Siti web, software su misura e automazioni"}],["$","meta","1",{"name":"description","content":"TTP è uno studio indipendente di sviluppo digitale: siti web, software su misura, integrazioni AI e automazioni per aziende e professionisti."}],["$","meta","2",{"name":"application-name","content":"TTP"}],["$","link","3",{"rel":"manifest","href":"/webTTP/manifest.webmanifest"}],["$","meta","4",{"name":"keywords","content":"sviluppo web,software su misura,web app,gestionale personalizzato,automazione processi,integrazioni AI,studio digitale indipendente"}],"$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37","$L38"]}]}],null]}],"$L39"]}],"p":"$@3a","v":null,"s":"$10"}},"u":"$@3b","b":"X3l_sGya-7iQEma8oTUZR"}
+3c:I[97367,["$4"],"OutletBoundary"]
+3e:I[27201,["$4"],"IconMark"]
+15:["$","div",null,{"className":"mt-10","children":["$","$Le",null,{"className":"group relative inline-flex h-12 items-center gap-3 overflow-hidden rounded-full pl-6 pr-5 text-[0.95rem] font-semibold transition-[color,border-color,transform] duration-500 ease-[var(--ease-out-expo)] active:scale-[0.98] bg-ink text-bg hover:text-white ","href":"/","children":[["$","span",null,{"aria-hidden":true,"className":"absolute inset-0 -z-0 translate-y-full rounded-full bg-accent transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-y-0"}],["$","span",null,{"className":"relative","children":"Torna alla home"}],["$","span",null,{"className":"relative flex h-5 w-5 items-center justify-center overflow-hidden","children":[["$","svg",null,{"viewBox":"0 0 16 16","className":"h-4 w-4 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-5","aria-hidden":true,"fill":"none","stroke":"currentColor","strokeWidth":"1.6","children":["$","path",null,{"d":"M3 8h10M9 4l4 4-4 4","strokeLinecap":"round","strokeLinejoin":"round"}]}],["$","svg",null,{"viewBox":"0 0 16 16","className":"absolute h-4 w-4 -translate-x-5 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-0","aria-hidden":true,"fill":"none","stroke":"currentColor","strokeWidth":"1.6","children":["$","path",null,{"d":"M3 8h10M9 4l4 4-4 4","strokeLinecap":"round","strokeLinejoin":"round"}]}]]}]]}]}]
+16:["$","script","script-0",{"src":"/webTTP/_next/static/chunks/363d04bty2pop.js","async":true}]
+17:["$","script","script-1",{"src":"/webTTP/_next/static/chunks/34oadu35rm2wa.js","async":true}]
+18:["$","script","script-2",{"src":"/webTTP/_next/static/chunks/08jgt38hkukl-.js","async":true}]
+19:["$","script","script-3",{"src":"/webTTP/_next/static/chunks/04je07c9a2md2.js","async":true}]
+1a:["$","$L3c",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@3d"}]}]
+21:["$","meta","5",{"name":"robots","content":"index, follow"}]
+22:["$","link","6",{"rel":"canonical","href":"https://gleon-ttp.github.io/webTTP/"}]
+23:["$","meta","7",{"property":"og:title","content":"TTP — Siti web, software su misura e automazioni"}]
+24:["$","meta","8",{"property":"og:description","content":"TTP è uno studio indipendente di sviluppo digitale: siti web, software su misura, integrazioni AI e automazioni per aziende e professionisti."}]
+25:["$","meta","9",{"property":"og:url","content":"https://gleon-ttp.github.io/webTTP/"}]
+26:["$","meta","10",{"property":"og:site_name","content":"TTP"}]
+27:["$","meta","11",{"property":"og:locale","content":"it_IT"}]
+28:["$","meta","12",{"property":"og:image","content":"https://gleon-ttp.github.io/webTTP/opengraph-image?f2834b682e73639b"}]
+29:["$","meta","13",{"property":"og:image:type","content":"image/png"}]
+2a:["$","meta","14",{"property":"og:image:width","content":"1200"}]
+2b:["$","meta","15",{"property":"og:image:height","content":"630"}]
+2c:["$","meta","16",{"property":"og:image:alt","content":"TTP — Trust the Process."}]
+2d:["$","meta","17",{"property":"og:type","content":"website"}]
+2e:["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}]
+2f:["$","meta","19",{"name":"twitter:title","content":"TTP — Siti web, software su misura e automazioni"}]
+30:["$","meta","20",{"name":"twitter:description","content":"TTP è uno studio indipendente di sviluppo digitale: siti web, software su misura, integrazioni AI e automazioni per aziende e professionisti."}]
+31:["$","meta","21",{"name":"twitter:image","content":"https://gleon-ttp.github.io/webTTP/opengraph-image?f2834b682e73639b"}]
+32:["$","meta","22",{"name":"twitter:image:alt","content":"TTP — Trust the Process."}]
+33:["$","meta","23",{"name":"twitter:image:type","content":"image/png"}]
+34:["$","meta","24",{"name":"twitter:image:width","content":"1200"}]
+35:["$","meta","25",{"name":"twitter:image:height","content":"630"}]
+36:["$","link","26",{"rel":"icon","href":"/webTTP/icon.svg?icon.0a1azt-134dox.svg","sizes":"any","type":"image/svg+xml"}]
+37:["$","link","27",{"rel":"apple-touch-icon","href":"/apple-icon?4d5b2bae3c6ef138","type":"image/png","sizes":"180x180"}]
+38:["$","$L3e","28",{}]
+39:["$","meta",null,{"name":"next-size-adjust","content":""}]
+10:300
+3d:null
+3b:true
+10:C
+12:"$undefined"
+f:"$undefined"
+3a:"$undefined"
+1b:"$undefined"
