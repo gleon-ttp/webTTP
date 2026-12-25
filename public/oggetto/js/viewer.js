@@ -144,7 +144,7 @@ export class Viewer {
     this.gestures();
     new ResizeObserver(() => this.resize()).observe(canvas); this.resize();
     // Fuori dallo schermo non si disegna niente: batteria e scorrimento ringraziano
-    new IntersectionObserver(([e]) => { this.seen = e.isIntersecting; }).observe(canvas); this.seen = true;
+    new IntersectionObserver((es) => { this.seen = es[es.length - 1].isIntersecting; }).observe(canvas); this.seen = true;
     let before = performance.now();
     r.setAnimationLoop((t) => { const ms = max(t - before, 1); before = t; if (this.seen) this.frame(ms); });
   }

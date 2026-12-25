@@ -52,7 +52,7 @@ export function Filo({ pc, telefono, seme = 41 }: { pc: string; telefono: string
     };
     const muovi = () => { if (vivo && !giro) giro = requestAnimationFrame(passo); };
     if (!fermo) a.style.clipPath = b.style.clipPath = "inset(0 0 100% 0)";
-    const oss = new IntersectionObserver(([e]) => { vivo = e.isIntersecting; if (vivo && !fatto) prepara(); muovi(); }, { rootMargin: "60% 0px" });
+    const oss = new IntersectionObserver((voci) => { const e = voci[voci.length - 1]; vivo = e.isIntersecting; if (vivo && !fatto) prepara(); muovi(); }, { rootMargin: "60% 0px" });
     let lar = 0; const mis = new ResizeObserver(() => { if (fatto && (el.clientWidth !== lar || el.clientHeight !== H)) { prepara(); muovi(); } lar = el.clientWidth; });
     document.fonts.ready.then(() => { oss.observe(el); mis.observe(el); }); addEventListener("scroll", muovi, { passive: true });
     return () => { oss.disconnect(); mis.disconnect(); cancelAnimationFrame(giro); clearTimeout(ferma); removeEventListener("scroll", muovi); };

@@ -13,7 +13,7 @@ export function Oggetto() {
   useEffect(() => {
     const el = c.current; if (!el) return;
     const apri = () => { try { window.ttpOggetto?.(el, () => setPronto(true), () => setPronto(false)).show("ttp"); } catch { setPronto(false); } };
-    const oss = new IntersectionObserver(([e]) => {
+    const oss = new IntersectionObserver((voci) => { const e = voci[voci.length - 1];
       if (!e.isIntersecting) return; oss.disconnect(); if (window.ttpOggetto) return apri();
       addEventListener("ttp-oggetto", apri, { once: true }); const s = document.createElement("script"); s.type = "module"; s.src = `${base}/oggetto/js/main.js`; document.head.append(s);
     }, { rootMargin: "500px 0px" });

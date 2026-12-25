@@ -15,7 +15,7 @@ export function useScorri(ref: RefObject<HTMLElement | null>, disegna: (p: numbe
       giro = vicino && p !== m ? requestAnimationFrame(passo) : 0;
     };
     const sveglia = () => { if (vicino && !giro) { prima = performance.now(); giro = requestAnimationFrame(passo); } };
-    const oss = new IntersectionObserver(([e]) => { vicino = e.isIntersecting; sveglia(); }, { rootMargin: "30% 0px" });
+    const oss = new IntersectionObserver((voci) => { const e = voci[voci.length - 1]; vicino = e.isIntersecting; sveglia(); }, { rootMargin: "30% 0px" });
     const misura = () => { p = -1; sveglia(); };
     oss.observe(el); addEventListener("scroll", sveglia, { passive: true }); addEventListener("resize", misura); document.fonts?.ready.then(misura);
     return () => { oss.disconnect(); cancelAnimationFrame(giro); removeEventListener("scroll", sveglia); removeEventListener("resize", misura); };
