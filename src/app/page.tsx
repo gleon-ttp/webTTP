@@ -86,12 +86,12 @@ export default function Pagina() {
           <ol>
             <li><b>Quante volte compari</b><p>In quali ricerche Google mostra il tuo sito, e in che posizione.</p></li>
             <li><b>Quanti entrano</b><p>Quante persone aprono il sito, e da quale pagina.</p></li>
-            <li><b>Quanti ti chiamano</b><p>Quanti toccano il telefono, WhatsApp o l'email.</p></li>
+            <li><b>Quanti ti chiamano</b><p>Quanti toccano il telefono, WhatsApp o l&apos;email.</p></li>
           </ol>
         </section>
 
         <section className="metodo" id="metodo" aria-labelledby="t-metodo">
-          <Filo seme={123} pc="62,-2 46,7 #m-0@-0.06,0.5 #m-1@-0.06,0.5 #m-2@-0.06,0.5 #m-3@-0.06,0.5 #m-4@-0.06,0.5" telefono="1,-1 3,12 #m-0@-0.09,0.2 #m-1@-0.09,0.2 #m-2@-0.09,0.2 #m-3@-0.09,0.2 #m-4@-0.09,0.2" />
+          <Filo seme={123} pc="62,-2 46,7 #m-0@-0.06,0.5 #m-1@-0.06,0.5 #m-2@-0.06,0.5 #m-3@-0.06,0.5 #m-4@-0.06,0.5" telefono="#m-0@-0.24,-0.42 #m-0@-0.09,0.2 #m-1@-0.09,0.2 #m-2@-0.09,0.2 #m-3@-0.09,0.2 #m-4@-0.09,0.2" />
           <div className="metodo-titolo"><h2 id="t-metodo">Trust the process</h2><p>Fidati del percorso. Sono cinque passi, e in ognuno sai a che punto siamo.</p></div>
           <ol>{fasi.map(([t, d], i) => <li key={t} id={`m-${i}`}><h3>{t}</h3><p>{d}</p></li>)}</ol>
         </section>
