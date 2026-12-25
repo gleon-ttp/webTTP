@@ -98,7 +98,7 @@ h1 { font-size: clamp(38px, 4.9vw, 88px); line-height: 1.01; letter-spacing: -0.
 .via-testo :is(h2, h3) { font-size: clamp(46px, 8.4vw, 150px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 600; } .via-testo p { font-size: clamp(19px, 1.7vw, 27px); max-width: 27em; }
 .via-cerca { display: flex; align-items: center; gap: 14px; padding: 15px 28px 15px 20px; border-radius: 99px; background: #fff; color: #1c2224; } .via-cerca svg { width: 26px; fill: none; stroke: #4a5355; stroke-width: 2.2; stroke-linecap: round; }
 .js .via-testo { visibility: hidden; }
-.via-fine h3 { font-size: clamp(38px, 5vw, 88px); } .via-fine { inset: 5svh var(--lato) auto; }
+.via-fine h3 { font-size: clamp(38px, 5vw, 88px); } .via-fine { inset: 3svh var(--lato) auto; gap: 12px; }
 
 .domande { margin-top: 44px; }
 .domande details { border-bottom: 1px solid var(--riga); } .domande summary { cursor: pointer; padding: 17px 36px 17px 0; font-weight: 500; font-size: 19px; list-style: none; position: relative; } .domande summary::-webkit-details-marker { display: none; }
