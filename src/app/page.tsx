@@ -5,7 +5,6 @@ import { Frasi } from "@/componenti/Frasi";
 import { Fulmine } from "@/componenti/Fulmine";
 import { Giostra } from "@/componenti/Giostra";
 import { Oggetto } from "@/componenti/Oggetto";
-import { Widget } from "@/componenti/Widget";
 import { base, contatti, domande, sito } from "@/contenuti";
 
 const dati = {
@@ -25,7 +24,7 @@ export default function Pagina() {
       <Fulmine />
       <Testata />
       <main id="contenuto">
-        <section className="apertura" data-filo="0.975,0.3 0.96,1" data-filo-t="0.985,0.12 0.98,1">
+        <section className="apertura">
           <picture>
             <source media="(max-aspect-ratio: 4/5)" srcSet={`${base}/film/fine-telefono.webp`} />
             <img src={`${base}/film/fine-pc.webp`} alt="La scritta TTP, enorme, accesa di notte in una piazza bagnata" width={1920} height={1080} fetchPriority="high" />
@@ -37,11 +36,10 @@ export default function Pagina() {
         </section>
 
         <Frasi />
-        <Widget />
 
         <Giostra />
 
-        <section className="contatti" id="contatti" aria-labelledby="t-contatti" data-filo="0.52,0.02" data-filo-t="0.975,0.01 0.975,0.6">
+        <section className="contatti" id="contatti" aria-labelledby="t-contatti">
           <div className="contatti-testo"><h2 id="t-contatti">Tocca a te</h2><p>Dimmi cosa fai. Al resto penso io.</p><Contatti />
             <div className="domande">{domande.map((q) => <details key={q.d}><summary>{q.d}</summary><p>{q.r}</p></details>)}</div>
           </div>

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   robots: ANTEPRIMA ? { index: false, follow: false } : { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#0a0d0e", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#0a0d0e", colorScheme: "light" };
 
 /** Prima che la pagina si disegni: decide se far partire il film (una volta per visita, mai con "riduci movimento"). */
 const avvio = `(function(){var d=document.documentElement;d.classList.add("js");try{var c=navigator.connection||{};if(location.pathname==="${base}/"&&!location.hash&&!sessionStorage.getItem("ttp-film")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!c.saveData)d.classList.add("film")}catch(e){}})()`;

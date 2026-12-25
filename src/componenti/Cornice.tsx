@@ -5,12 +5,11 @@ import { Marchio } from "./Marchio";
 const voci = [
   ["/#il-tuo-sito", "Il tuo sito"],
   ["/#google", "Farsi trovare"],
-  ["/#prova", "Prova"],
 ] as const;
 
 export function Testata() {
   return (
-    <header className="testata">
+    <header className="testata sul-buio">
       <Link href="/" className="testata-marchio" aria-label="TTP, pagina iniziale"><Marchio /></Link>
       <nav aria-label="Principale">
         {voci.map(([h, t]) => <a key={h} href={h.startsWith("/#") ? h.slice(1) : h}>{t}</a>)}

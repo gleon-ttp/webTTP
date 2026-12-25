@@ -39,7 +39,7 @@ export function Via({ comandi }: { comandi: Ref<Comandi> }) {
     const forza = 1 - tratto(fr, D.urto + 0.03, D.urto + 0.14);
     // la scarica esce sempre dalla landing page: del percorso resta solo il tratto davanti a noi
     if (s.origine && t.length > 1) { let L = 0; for (let j = 1; j < t.length; j++) L += Math.hypot(t[j][0] - t[j - 1][0], t[j][1] - t[j - 1][1]); let togli = L * mix(0.95, 0.72, tratto(fr, 0.4, 0.6)); while (t.length > 2) { const l = Math.hypot(t[1][0] - t[0][0], t[1][1] - t[0][1]); if (l > togli) { const q = togli / l; t[0] = [mix(t[0][0], t[1][0], q), mix(t[0][1], t[1][1], q), t[0][2]]; break; } togli -= l; t.shift(); } t[0] = [...s.origine, 1.6]; }
-    t.forEach((q) => { q[1] += s.su; }); scena.capo = "via"; scena.righe = []; scena.traccia = t.length > 1 && forza > 0.02 ? { p: t, forza } : null; const fine = t[t.length - 1]; scena.luce = [fine?.[0] ?? W / 2, fine?.[1] ?? H / 2, 0];
+    t.forEach((q) => { q[1] += s.su; }); scena.capo = "via"; scena.traccia = t.length > 1 && forza > 0.02 ? { p: t, forza } : null;
   }, []);
   const carta = useCallback((t: number, W: number, H: number) => {
     const s = m.current, el = sez.current, e = el?.parentElement?.querySelector<HTMLElement>(".sola"), lampo = e?.lastElementChild as HTMLElement | undefined; if (!el || !e || !lampo) return;
@@ -54,10 +54,10 @@ export function Via({ comandi }: { comandi: Ref<Comandi> }) {
     // la carica corre lungo il bordo della pagina, parte dal pulsante e si chiude in alto
     const l = cx - (w * z) / 2, d = cx + (w * z) / 2, a = cy - (h * z) / 2, b = cy + (h * z) / 2, giro: [number, number][] = [[mix(l, d, 0.3), b], [l, b], [l, a], [d, a], [d, b], [mix(l, d, 0.3), b]]; let resta = dolce(tratto(t, 0, 0.72)) * 2 * (d - l + b - a); const p: [number, number, number][] = [[giro[0][0], giro[0][1] + s.su, 0.7]];
     for (let i = 1; i < giro.length && resta > 0; i++) { const [x0, y1] = giro[i - 1], [x1, y2] = giro[i], q = Math.hypot(x1 - x0, y2 - y1), k = Math.min(1, resta / q); p.push([mix(x0, x1, k), mix(y1, y2, k) + s.su, 0.7]); resta -= q; }
-    scena.capo = "via"; scena.righe = []; scena.traccia = p.length > 1 ? { p, forza: 1 } : null; scena.luce = [cx, cy + s.su, tratto(t, 0, CARICA)];
+    scena.capo = "via"; scena.traccia = p.length > 1 ? { p, forza: 1 } : null;
   }, []);
   useImperativeHandle(comandi, () => {
-    const s = m.current, molla = () => { if (scena.capo === "via") { scena.capo = ""; scena.righe = scena.traccia = null; } }, ferma = () => { cancelAnimationFrame(s.giro); s.giro = 0; };
+    const s = m.current, molla = () => { if (scena.capo === "via") { scena.capo = ""; scena.traccia = null; } }, ferma = () => { cancelAnimationFrame(s.giro); s.giro = 0; };
     let prima = 0, corsa = nuova(), ultimo = 0, visto = false, chiusa = false, sicura = 0 as unknown as ReturnType<typeof setTimeout>;
     // mentre il viaggio va, la pagina sta ferma: niente rotella, dito o tasti, solo "Salta"
     const giostra = () => sez.current?.closest<HTMLElement>(".giostra") ?? null, limiti = () => { const g = giostra()!, a = g.getBoundingClientRect().top + scrollY, l = g.offsetHeight - innerHeight; return [a + l * 0.81, a + l - 1]; };
@@ -65,7 +65,7 @@ export function Via({ comandi }: { comandi: Ref<Comandi> }) {
     const tieni = () => { const [a, b] = limiti(); if (scrollY < a - 1 || scrollY > b + 1) scrollTo({ top: Math.min(b, Math.max(a, scrollY)), behavior: "instant" }); };
     const chiudi = () => { if (chiusa || !giostra()) return; chiusa = true; giostra()!.classList.add("in-corso"); if (matchMedia("(pointer: coarse)").matches) document.documentElement.style.overflow = "hidden"; tieni(); addEventListener("wheel", no, { passive: false }); addEventListener("touchmove", no, { passive: false }); addEventListener("keydown", tasti); addEventListener("scroll", tieni); sicura = setTimeout(() => salta(), 12000); };
     const apri = () => { if (!chiusa) return; chiusa = false; clearTimeout(sicura); document.documentElement.style.overflow = ""; removeEventListener("wheel", no); removeEventListener("touchmove", no); removeEventListener("keydown", tasti); removeEventListener("scroll", tieni); const g = giostra(); g?.classList.remove("in-corso"); if (g) scrollTo({ top: limiti()[1], behavior: "instant" }); /* la scena è ferma a schermo: da qui un solo gesto porta ai contatti */ };
-    const arrivo = () => { const v = film.current, c = tela.current; if (!v || !c) return; ferma(); v.pause(); const l = v.duration || 3.4; if (v.readyState) v.currentTime = l; sez.current?.classList.toggle("ferma", !v.readyState); s.istante = l; s.t = CARICA + l; ultimo = 4; visto = true; s.su = 0; carta(s.t, c.clientWidth, c.clientHeight); disegna(1, c.clientWidth, c.clientHeight); scena.capo = "via"; scena.righe = []; scena.traccia = null; scena.luce = [0, 0, 0]; };
+    const arrivo = () => { const v = film.current, c = tela.current; if (!v || !c) return; ferma(); v.pause(); const l = v.duration || 3.4; if (v.readyState) v.currentTime = l; sez.current?.classList.toggle("ferma", !v.readyState); s.istante = l; s.t = CARICA + l; ultimo = 4; visto = true; s.su = 0; carta(s.t, c.clientWidth, c.clientHeight); disegna(1, c.clientWidth, c.clientHeight); scena.capo = "via"; scena.traccia = null; };
     const salta = () => { if (s.t < 0) return; arrivo(); apri(); };
     const passo = (ora: number) => {
       const el = sez.current, c = tela.current, v = film.current; if (!el || !c || !v) return; const dt = Math.min(0.05, (ora - prima) / 1000 || 0.016), W = c.clientWidth, H = c.clientHeight, lungo = v.duration || 3.4; prima = ora; s.su = el.getBoundingClientRect().top;
@@ -81,14 +81,13 @@ export function Via({ comandi }: { comandi: Ref<Comandi> }) {
     return {
       attivo: () => s.t >= 0,
       salta, libera: () => { if (chiusa) salta(); },
-      vai: () => { if (s.giro) return; if (visto && s.t < 0) { giostra()?.classList.add("arrivata"); arrivo(); return; } if (s.t < 0) chiudi(); if (s.t < 0) { s.t = 0; s.attesa = s.attesa > 90 && !s.pronto ? 99 : 0; s.istante = 0; corsa = nuova(); ultimo = 0; } else if (ultimo >= 4) { scena.capo = "via"; scena.righe = []; scena.traccia = null; return; } else if (corsa.chiesto && !corsa.aMano && film.current?.paused && !film.current.ended) film.current.play().catch(() => { corsa.aMano = true; }); prima = performance.now(); s.giro = requestAnimationFrame(passo); },
+      vai: () => { if (s.giro) return; if (visto && s.t < 0) { giostra()?.classList.add("arrivata"); arrivo(); return; } if (s.t < 0) chiudi(); if (s.t < 0) { s.t = 0; s.attesa = s.attesa > 90 && !s.pronto ? 99 : 0; s.istante = 0; corsa = nuova(); ultimo = 0; } else if (ultimo >= 4) { scena.capo = "via"; scena.traccia = null; return; } else if (corsa.chiesto && !corsa.aMano && film.current?.paused && !film.current.ended) film.current.play().catch(() => { corsa.aMano = true; }); prima = performance.now(); s.giro = requestAnimationFrame(passo); },
       torna: () => { if (s.t < 0 || chiusa) return; giostra()?.classList.remove("arrivata"); ferma(); film.current?.pause(); s.t = -1; s.origine = null; s.testi?.forEach((e) => { e.style.visibility = "hidden"; }); molla(); const el = sez.current; if (el) { el.style.opacity = el.style.visibility = ""; el.parentElement?.classList.remove("in-viaggio"); } },
       lascia: () => { if (chiusa) return; ferma(); film.current?.pause(); molla(); },
     };
   }, [carta, disegna]);
   useEffect(() => {
     const el = sez.current, c = tela.current; if (!el || !c || matchMedia("(prefers-reduced-motion: reduce)").matches) return; const s = m.current; let vivo = true, chiave = ""; s.rifai = () => { if (vivo) disegna(s.p, c.clientWidth, c.clientHeight); };
-    const prova = (e: Event) => { s.frase = (e as CustomEvent<string>).detail || PRIMA; disegna(s.p, c.clientWidth, c.clientHeight); }; addEventListener("ttp-frase", prova);
     const misura = () => { const W = c.clientWidth, H = c.clientHeight; if (!W) return; const d = Math.min(devicePixelRatio || 1, W < 760 ? 2 : 1.5); c.width = W * d; c.height = H * d; disegna(s.p, W, H); };
     const v = film.current!; prepara(v);
     const carica = async () => {
@@ -100,7 +99,7 @@ export function Via({ comandi }: { comandi: Ref<Comandi> }) {
     const oss = new IntersectionObserver((v) => { if (v[v.length - 1].isIntersecting) { misura(); void carica().catch(() => { s.attesa = 99; }); } }, { rootMargin: "250% 0px" }), taglia = new ResizeObserver(() => { misura(); if (chiave) void carica().catch(() => {}); });
     oss.observe(el); taglia.observe(c);
     // si scarica dal primo scorrimento: quando si arriva alla landing page deve essere già qui
-    const presto = () => { misura(); void carica().catch(() => { s.attesa = 99; }); }; addEventListener("scroll", presto, { once: true, passive: true }); return () => { vivo = false; removeEventListener("scroll", presto); document.documentElement.style.overflow = ""; oss.disconnect(); taglia.disconnect(); removeEventListener("ttp-frase", prova); if (scena.capo === "via") { scena.capo = ""; scena.traccia = null; } };
+    const presto = () => { misura(); void carica().catch(() => { s.attesa = 99; }); }; addEventListener("scroll", presto, { once: true, passive: true }); return () => { vivo = false; removeEventListener("scroll", presto); document.documentElement.style.overflow = ""; oss.disconnect(); taglia.disconnect(); if (scena.capo === "via") { scena.capo = ""; scena.traccia = null; } };
   }, [disegna]);
   return (
     <div className="via-palco" ref={sez}>
