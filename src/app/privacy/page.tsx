@@ -1,38 +1,27 @@
 import type { Metadata } from "next";
-import { LegalPage } from "@/components/legal/LegalPage";
+import { Piede, TestataSemplice } from "@/componenti/Cornice";
+import { contatti, DA_CONFERMARE } from "@/contenuti";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "Informativa sul trattamento dei dati personali raccolti dal sito TTP.",
-  alternates: { canonical: "/privacy" },
-};
+export const metadata: Metadata = { title: "Privacy", description: "Come vengono trattati i dati di chi visita il sito TTP.", alternates: { canonical: "/privacy/" } };
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy Policy">
-      <section>
-        <h2>Titolare del trattamento</h2>
-        <p>[Nome, indirizzo e contatti del titolare da inserire]</p>
-      </section>
-      <section>
-        <h2>Dati raccolti</h2>
-        <p>
-          Tramite il modulo di contatto vengono raccolti nome, email, eventuale attività o azienda, tipo di progetto e
-          il messaggio inviato. [Da verificare e completare.]
-        </p>
-      </section>
-      <section>
-        <h2>Finalità e base giuridica</h2>
-        <p>[Finalità del trattamento, base giuridica e tempi di conservazione da definire]</p>
-      </section>
-      <section>
-        <h2>Fornitori e destinatari</h2>
-        <p>[Elenco dei servizi esterni utilizzati, ad esempio hosting e invio email, da completare]</p>
-      </section>
-      <section>
-        <h2>Diritti dell&apos;interessato</h2>
-        <p>[Modalità di esercizio dei diritti previsti dagli artt. 15–22 GDPR da completare]</p>
-      </section>
-    </LegalPage>
+    <>
+      <TestataSemplice />
+      <main id="contenuto" className="legale">
+        <h1>Privacy</h1>
+        <h2>Chi tratta i dati</h2>
+        <p>{contatti.nome || `Nome e indirizzo del titolare ${DA_CONFERMARE}`}. Per qualsiasi richiesta: {contatti.email || `email ${DA_CONFERMARE}`}.</p>
+        <h2>Quali dati raccoglie questo sito</h2>
+        <p>Il sito non ha moduli che inviano dati a un server. Se scrivi con WhatsApp, email o telefono, ricevo quello che decidi di mandarmi e lo uso per risponderti.</p>
+        <p>Il nome che scrivi nella prova &quot;Il tuo sito&quot; resta nel tuo browser. Mi arriva solo se poi scegli di mandarmi il messaggio.</p>
+        <h2>Chi ospita il sito</h2>
+        <p>Il fornitore di hosting può registrare dati tecnici come indirizzo IP e orario della visita. Fornitore: {DA_CONFERMARE}.</p>
+        <h2>Per quanto tempo e con quali diritti</h2>
+        <p>Tempi di conservazione: {DA_CONFERMARE}. Puoi chiedere di vedere, correggere o cancellare i tuoi dati, e puoi rivolgerti al Garante per la protezione dei dati personali.</p>
+        <p>Testo da far controllare prima della pubblicazione.</p>
+      </main>
+      <Piede />
+    </>
   );
 }

@@ -1,13 +1,9 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/site";
+import { ANTEPRIMA, sito } from "@/contenuti";
 
-/** Generated at build time (also required by the static GitHub Pages export). */
 export const dynamic = "force-static";
 
+/* In anteprima la scansione resta permessa: Google deve poter leggere il "noindex" della pagina. */
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: { userAgent: "*", allow: "/", disallow: "/api/" },
-    sitemap: `${site.url}/sitemap.xml`,
-    host: site.url,
-  };
+  return { rules: { userAgent: "*", allow: "/" }, ...(ANTEPRIMA ? {} : { sitemap: `${sito.indirizzo}/sitemap.xml` }) };
 }

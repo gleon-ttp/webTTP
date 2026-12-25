@@ -1,30 +1,19 @@
 import type { Metadata } from "next";
-import { LegalPage } from "@/components/legal/LegalPage";
+import { Piede, TestataSemplice } from "@/componenti/Cornice";
 
-export const metadata: Metadata = {
-  title: "Cookie Policy",
-  description: "Informazioni sull'uso dei cookie sul sito TTP.",
-  alternates: { canonical: "/cookie" },
-};
+export const metadata: Metadata = { title: "Cookie", description: "Quali cookie usa il sito TTP.", alternates: { canonical: "/cookie/" } };
 
 export default function Cookie() {
   return (
-    <LegalPage title="Cookie Policy">
-      <section>
-        <h2>Stato attuale</h2>
-        <p>
-          Nella versione attuale il sito non installa cookie di profilazione né strumenti di analisi di terze parti.
-          [Da verificare e aggiornare se verranno aggiunti analytics, mappe, video incorporati o altri servizi esterni.]
-        </p>
-      </section>
-      <section>
-        <h2>Cookie tecnici</h2>
-        <p>[Elenco degli eventuali cookie tecnici utilizzati dalla piattaforma di hosting da completare]</p>
-      </section>
-      <section>
-        <h2>Gestione delle preferenze</h2>
-        <p>[Modalità di gestione e revoca del consenso da completare]</p>
-      </section>
-    </LegalPage>
+    <>
+      <TestataSemplice />
+      <main id="contenuto" className="legale">
+        <h1>Cookie</h1>
+        <p>Questo sito non usa cookie di profilazione e non carica strumenti di altre aziende. Per questo non vedi un banner.</p>
+        <p>Il browser ricorda solo che hai già visto il film iniziale, così non riparte a ogni pagina. L&apos;informazione si cancella quando chiudi la scheda.</p>
+        <p>Se in futuro aggiungo strumenti di misura che usano cookie, questa pagina cambia e ti viene chiesto il consenso prima.</p>
+      </main>
+      <Piede />
+    </>
   );
 }

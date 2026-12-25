@@ -1,67 +1,36 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Manrope } from "next/font/google";
-import { site } from "@/lib/site";
-import { Providers } from "@/components/Providers";
+import localFont from "next/font/local";
+import { ANTEPRIMA, base, sito } from "@/contenuti";
 import "./globals.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  axes: ["wdth"],
-  display: "swap",
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const title = "TTP — Siti web, software su misura e automazioni";
+const titoli = localFont({ src: "../caratteri/stack-sans-notch-latin-wght-normal.woff2", weight: "200 700", variable: "--f-titoli", display: "swap" });
+const testi = localFont({ src: "../caratteri/stack-sans-text-latin-wght-normal.woff2", weight: "200 700", variable: "--f-testi", display: "swap" });
+/* Solo per l'anteprima personalizzabile: si caricano quando servono */
+const largo = localFont({ src: "../caratteri/zalando-sans-expanded-latin-wght-normal.woff2", weight: "200 900", variable: "--f-largo", display: "swap", preload: false });
+const grazie = localFont({ src: "../caratteri/young-serif-latin-400-normal.woff2", weight: "400", variable: "--f-grazie", display: "swap", preload: false });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: { default: title, template: "%s — TTP" },
-  description: site.description,
-  applicationName: "TTP",
-  keywords: [
-    "sviluppo web",
-    "software su misura",
-    "web app",
-    "gestionale personalizzato",
-    "automazione processi",
-    "integrazioni AI",
-    "studio digitale indipendente",
-  ],
+  metadataBase: new URL(sito.indirizzo),
+  title: { default: sito.titolo, template: "%s | TTP" },
+  description: sito.descrizione,
   alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: site.locale,
-    url: "/",
-    siteName: "TTP",
-    title,
-    description: site.description,
-  },
-  twitter: { card: "summary_large_image", title, description: site.description },
-  robots: { index: true, follow: true },
+  openGraph: { type: "website", locale: "it_IT", siteName: "TTP", title: sito.titolo, description: sito.descrizione, url: "/" },
+  twitter: { card: "summary_large_image" },
+  robots: ANTEPRIMA ? { index: false, follow: false } : { index: true, follow: true },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#0b0d12",
-  colorScheme: "dark",
-};
+export const viewport: Viewport = { themeColor: "#0a0d0e", colorScheme: "dark" };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+/** Prima che la pagina si disegni: decide se far partire il film (una volta per visita, mai con "riduci movimento"). */
+const avvio = `(function(){var d=document.documentElement;d.classList.add("js");try{var c=navigator.connection||{};if(location.pathname==="${base}/"&&!location.hash&&!sessionStorage.getItem("ttp-film")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!c.saveData)d.classList.add("film")}catch(e){}})()`;
+
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="it" className={`${archivo.variable} ${manrope.variable}`}>
+    <html lang="it" className={`${titoli.variable} ${testi.variable} ${largo.variable} ${grazie.variable}`} suppressHydrationWarning>
       <body>
-        <a
-          href="#contenuto"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-bg"
-        >
-          Vai al contenuto
-        </a>
-        <Providers>{children}</Providers>
+        <script dangerouslySetInnerHTML={{ __html: avvio }} />
+        <a className="salta" href="#contenuto">Vai al contenuto</a>
+        {children}
       </body>
     </html>
   );
