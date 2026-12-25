@@ -5,6 +5,7 @@ import { Frasi } from "@/componenti/Frasi";
 import { Fulmine } from "@/componenti/Fulmine";
 import { Giostra } from "@/componenti/Giostra";
 import { Oggetto } from "@/componenti/Oggetto";
+import { Scritta } from "@/componenti/Scritta";
 import { base, contatti, domande, sito } from "@/contenuti";
 
 const dati = {
@@ -29,6 +30,7 @@ export default function Pagina() {
             <source media="(max-aspect-ratio: 4/5)" srcSet={`${base}/film/fine-telefono.webp`} />
             <img src={`${base}/film/fine-pc.webp`} alt="La scritta TTP, enorme, accesa di notte in una piazza bagnata" width={1920} height={1080} fetchPriority="high" />
           </picture>
+          <Scritta />
           <div className="apertura-testo">
             <h1>Siti web e landing page per farti trovare su Google</h1>
             <a className="bottone" href="#contatti">Raccontami la tua attività</a>

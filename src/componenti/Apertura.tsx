@@ -9,10 +9,10 @@ type Stato = "carico" | "corre" | "sfuma" | "chiuso";
 /** Il film iniziale, sopra alla pagina che è già tutta lì sotto. Si scarica intero e parte sempre da solo, una volta per visita. */
 export function Film() {
   const video = useRef<HTMLVideoElement>(null), barra = useRef<HTMLElement>(null), [stato, setStato] = useState<Stato>("carico");
-  const giro = useRef(0), chiudi = useCallback(() => { cancelAnimationFrame(giro.current); try { sessionStorage.setItem("ttp-film", "1"); } catch {} video.current?.pause(); setStato("sfuma"); setTimeout(() => { document.documentElement.classList.remove("film"); setStato("chiuso"); }, 700); }, []);
+  const giro = useRef(0), chiudi = useCallback(() => { cancelAnimationFrame(giro.current); try { sessionStorage.setItem("ttp-film", "1"); } catch {} video.current?.pause(); setStato("sfuma"); dispatchEvent(new Event("ttp-arrivo")); /* la scena sotto riparte dalla stessa immagine, senza fermarsi */ setTimeout(() => { document.documentElement.classList.remove("film"); setStato("chiuso"); }, 700); }, []);
   const parti = useCallback(() => {
     const v = video.current; if (!v) return; prepara(v); const c = nuova(); let prima = performance.now(); setStato("corre");
-    const passo = (ora: number) => { const dt = Math.min(0.06, (ora - prima) / 1000), lungo = v.duration || 8; prima = ora; if (!document.documentElement.classList.contains("film")) return; if (avanza(v, c, dt, lungo) >= lungo - 0.01 || c.rotto) return chiudi(); giro.current = requestAnimationFrame(passo); };
+    const passo = (ora: number) => { const dt = Math.min(0.06, (ora - prima) / 1000), lungo = v.duration || 8; prima = ora; if (!document.documentElement.classList.contains("film")) return; if (avanza(v, c, dt, lungo) >= lungo - 0.3 || c.rotto) return chiudi(); giro.current = requestAnimationFrame(passo); };
     cancelAnimationFrame(giro.current); giro.current = requestAnimationFrame(passo);
   }, [chiudi]);
   const carica = useCallback(async () => {
