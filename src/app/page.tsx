@@ -1,4 +1,4 @@
-import { Film, Rivedi } from "@/componenti/Apertura";
+import { Film } from "@/componenti/Apertura";
 import { Contatti } from "@/componenti/Contatti";
 import { Piede, Testata } from "@/componenti/Cornice";
 import { Frasi } from "@/componenti/Frasi";
@@ -32,7 +32,7 @@ export default function Pagina() {
           </picture>
           <div className="apertura-testo">
             <h1>Siti web e landing page per farti trovare su Google</h1>
-            <div className="apertura-azioni"><a className="bottone" href="#contatti">Raccontami la tua attività</a><Rivedi /></div>
+            <a className="bottone" href="#contatti">Raccontami la tua attività</a>
           </div>
         </section>
 

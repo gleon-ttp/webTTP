@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useImperativeHandle, useRef, type Ref } from "react";
 import { base, contatti } from "@/contenuti";
 import { scena } from "./Fulmine";
+import { avanza, nuova, prepara } from "./motore";
 import { dolce, mix, tratto } from "./scorri";
 
 type Quadro = { f: [number, number, number][]; i: [number, number, number][] };
@@ -57,7 +58,7 @@ export function Via({ comandi }: { comandi: Ref<Comandi> }) {
   }, []);
   useImperativeHandle(comandi, () => {
     const s = m.current, molla = () => { if (scena.capo === "via") { scena.capo = ""; scena.righe = scena.traccia = null; } }, ferma = () => { cancelAnimationFrame(s.giro); s.giro = 0; };
-    let prima = 0, chiesto = false, ultimo = 0, visto = false, chiusa = false, sicura = 0 as unknown as ReturnType<typeof setTimeout>;
+    let prima = 0, corsa = nuova(), ultimo = 0, visto = false, chiusa = false, sicura = 0 as unknown as ReturnType<typeof setTimeout>;
     // mentre il viaggio va, la pagina sta ferma: niente rotella, dito o tasti, solo "Salta"
     const giostra = () => sez.current?.closest<HTMLElement>(".giostra") ?? null, limiti = () => { const g = giostra()!, a = g.getBoundingClientRect().top + scrollY, l = g.offsetHeight - innerHeight; return [a + l * 0.81, a + l - 1]; };
     const no = (e: Event) => { if (e.cancelable) e.preventDefault(); }, tasti = (e: KeyboardEvent) => { if (e.key === "Escape") salta(); else if ([" ", "PageDown", "PageUp", "ArrowDown", "ArrowUp", "Home", "End"].includes(e.key) && !(e.key === " " && (e.target as HTMLElement).tagName === "BUTTON")) e.preventDefault(); };
@@ -70,19 +71,17 @@ export function Via({ comandi }: { comandi: Ref<Comandi> }) {
       const el = sez.current, c = tela.current, v = film.current; if (!el || !c || !v) return; const dt = Math.min(0.05, (ora - prima) / 1000 || 0.016), W = c.clientWidth, H = c.clientHeight, lungo = v.duration || 3.4; prima = ora; s.su = el.getBoundingClientRect().top;
       if (s.t < CARICA) { s.t = s.pronto || s.t + dt < CARICA - 0.03 ? s.t + dt : s.t; if (!s.pronto && s.t > CARICA - 0.05) s.attesa += dt; }
       else {
-        if (!chiesto) { chiesto = true; v.currentTime = 0; s.istante = 0; v.play().catch(() => { s.attesa = 99; }); }
-        // si segue l'orologio del video, addolcito tra un fotogramma e l'altro
-        s.istante = Math.min(lungo, Math.abs(v.currentTime - s.istante) > 0.12 ? v.currentTime : s.istante + (v.paused ? 0 : dt) + (v.currentTime - s.istante) * 0.12); if (v.ended) s.istante = lungo; s.t = CARICA + 0.001 + s.istante;
+        s.istante = avanza(v, corsa, dt, lungo); if (corsa.rotto) s.attesa = 99; s.t = CARICA + 0.001 + s.istante;
       }
       // rete ferma o avvio bloccato dal telefono: resta l'immagine finale
-      const fermo = s.attesa > 2.5 && s.t >= CARICA - 0.06; if (fermo) { s.istante = lungo; s.t = CARICA + lungo; } el.classList.toggle("ferma", fermo);
+      const fermo = s.attesa > 4.5 && s.t >= CARICA - 0.06; if (fermo) { s.istante = lungo; s.t = CARICA + lungo; } el.classList.toggle("ferma", fermo);
       carta(s.t, W, H); disegna(s.t < CARICA ? 0 : s.istante / lungo, W, H); ultimo = s.istante >= lungo - 0.01 ? ultimo + 1 : 0;
       s.giro = ultimo < 4 ? requestAnimationFrame(passo) : 0; if (!s.giro) visto = true; if (s.istante > lungo * 0.8) apri();
     };
     return {
       attivo: () => s.t >= 0,
       salta, libera: () => { if (chiusa) salta(); },
-      vai: () => { if (s.giro) return; if (visto && s.t < 0) { giostra()?.classList.add("arrivata"); arrivo(); return; } if (s.t < 0) chiudi(); if (s.t < 0) { s.t = 0; s.attesa = s.attesa > 90 && !s.pronto ? 99 : 0; s.istante = 0; chiesto = false; ultimo = 0; } else if (ultimo >= 4) { scena.capo = "via"; scena.righe = []; scena.traccia = null; return; } else if (chiesto && film.current?.paused && !film.current.ended) film.current.play().catch(() => {}); prima = performance.now(); s.giro = requestAnimationFrame(passo); },
+      vai: () => { if (s.giro) return; if (visto && s.t < 0) { giostra()?.classList.add("arrivata"); arrivo(); return; } if (s.t < 0) chiudi(); if (s.t < 0) { s.t = 0; s.attesa = s.attesa > 90 && !s.pronto ? 99 : 0; s.istante = 0; corsa = nuova(); ultimo = 0; } else if (ultimo >= 4) { scena.capo = "via"; scena.righe = []; scena.traccia = null; return; } else if (corsa.chiesto && !corsa.aMano && film.current?.paused && !film.current.ended) film.current.play().catch(() => { corsa.aMano = true; }); prima = performance.now(); s.giro = requestAnimationFrame(passo); },
       torna: () => { if (s.t < 0 || chiusa) return; giostra()?.classList.remove("arrivata"); ferma(); film.current?.pause(); s.t = -1; s.origine = null; s.testi?.forEach((e) => { e.style.visibility = "hidden"; }); molla(); const el = sez.current; if (el) { el.style.opacity = el.style.visibility = ""; el.parentElement?.classList.remove("in-viaggio"); } },
       lascia: () => { if (chiusa) return; ferma(); film.current?.pause(); molla(); },
     };
@@ -91,15 +90,17 @@ export function Via({ comandi }: { comandi: Ref<Comandi> }) {
     const el = sez.current, c = tela.current; if (!el || !c || matchMedia("(prefers-reduced-motion: reduce)").matches) return; const s = m.current; let vivo = true, chiave = ""; s.rifai = () => { if (vivo) disegna(s.p, c.clientWidth, c.clientHeight); };
     const prova = (e: Event) => { s.frase = (e as CustomEvent<string>).detail || PRIMA; disegna(s.p, c.clientWidth, c.clientHeight); }; addEventListener("ttp-frase", prova);
     const misura = () => { const W = c.clientWidth, H = c.clientHeight; if (!W) return; const d = Math.min(devicePixelRatio || 1, W < 760 ? 2 : 1.5); c.width = W * d; c.height = H * d; disegna(s.p, W, H); };
-    const v = film.current!; v.muted = v.defaultMuted = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+    const v = film.current!; prepara(v);
     const carica = async () => {
       const f = innerWidth / innerHeight < 0.8 ? "telefono" : "pc"; if (f === chiave) return; chiave = f; s.pronto = false;
       const film_ = fetch(`${base}/via/${f}.mp4`); film_.catch(() => {}); const D = (await (await fetch(`${base}/via/${f}.json`)).json()) as Dati; if (!vivo || f !== chiave) return; s.dati = D; // i dati prima: l'insegna si accende anche se il video non arriva
       const r = await film_; if (!r.ok) throw new Error("via"); const b = await r.blob(); if (!vivo || f !== chiave) return;
-      if (v.src) URL.revokeObjectURL(v.src); v.src = URL.createObjectURL(new Blob([b], { type: "video/mp4" })); v.load(); v.addEventListener("loadeddata", () => { s.pronto = true; s.rifai(); }, { once: true });
+      if (v.src) URL.revokeObjectURL(v.src); v.src = URL.createObjectURL(new Blob([b], { type: "video/mp4" })); v.load(); const pronto = () => { if (s.pronto) return; s.pronto = true; s.rifai(); }; v.addEventListener("loadedmetadata", pronto, { once: true }); v.addEventListener("loadeddata", pronto, { once: true });
     };
     const oss = new IntersectionObserver((v) => { if (v[v.length - 1].isIntersecting) { misura(); void carica().catch(() => { s.attesa = 99; }); } }, { rootMargin: "250% 0px" }), taglia = new ResizeObserver(() => { misura(); if (chiave) void carica().catch(() => {}); });
-    oss.observe(el); taglia.observe(c); return () => { vivo = false; document.documentElement.style.overflow = ""; oss.disconnect(); taglia.disconnect(); removeEventListener("ttp-frase", prova); if (scena.capo === "via") { scena.capo = ""; scena.traccia = null; } };
+    oss.observe(el); taglia.observe(c);
+    // si scarica dal primo scorrimento: quando si arriva alla landing page deve essere già qui
+    const presto = () => { misura(); void carica().catch(() => { s.attesa = 99; }); }; addEventListener("scroll", presto, { once: true, passive: true }); return () => { vivo = false; removeEventListener("scroll", presto); document.documentElement.style.overflow = ""; oss.disconnect(); taglia.disconnect(); removeEventListener("ttp-frase", prova); if (scena.capo === "via") { scena.capo = ""; scena.traccia = null; } };
   }, [disegna]);
   return (
     <div className="via-palco" ref={sez}>
