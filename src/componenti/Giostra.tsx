@@ -17,7 +17,7 @@ export function Giostra() {
   const sez = useRef<HTMLElement>(null), pezzi = useRef<{ carte: HTMLElement[]; q: Record<string, HTMLElement> } | null>(null), via = useRef<Comandi>(null), armato = useRef(false), letto = useRef(0), disegnato = useRef(0);
   useEffect(() => {
     // chi tocca una voce del menu va dove ha chiesto, senza essere fermato dal viaggio
-    let t = 0 as unknown as ReturnType<typeof setTimeout>; const clic = (e: MouseEvent) => { const a = (e.target as HTMLElement).closest?.("a[href*='#']"); if (!a) return; via.current?.libera(); if (a.getAttribute("href")!.endsWith("#google")) return; scena.salto = true; clearTimeout(t); t = setTimeout(() => { scena.salto = false; }, 1800); };
+    let t = 0 as unknown as ReturnType<typeof setTimeout>; const clic = (e: MouseEvent) => { const a = (e.target as HTMLElement).closest?.("a[href*='#']"); if (!a) return; via.current?.libera(); if (a.getAttribute("href")!.endsWith("#google")) return; scena.salto = true; clearTimeout(t); let y = -1; const fermo = () => { if (scrollY === y) scena.salto = false; else { y = scrollY; t = setTimeout(fermo, 300); } }; t = setTimeout(fermo, 300); };
     document.addEventListener("click", clic, true); return () => { document.removeEventListener("click", clic, true); clearTimeout(t); };
   }, []);
   const dipingi = useCallback((p: number, W: number, H: number) => {
@@ -25,15 +25,15 @@ export function Giostra() {
     pezzi.current ??= { carte: [...el.querySelectorAll<HTMLElement>(".carta")], q: Object.fromEntries([...el.querySelectorAll<HTMLElement>("[data-g]")].map((e) => [e.dataset.g, e])) };
     const { carte, q } = pezzi.current, tel = W / H < 0.8, n = carte.length, entra = esce(tratto(p, -0.15, 0.14)), unisci = dolce(tratto(p, 0.36, 0.47)), cresce = esce(tratto(p, 0.47, 0.56)), rot = p * 7.4 + unisci * 2.2, R = W * (tel ? 0.31 : 0.345) * (1 - unisci), P = W * (tel ? 1.05 : 1.25);
     carte.forEach((e, i) => {
-      const a = (i / n) * 6.2832 + rot, x = Math.sin(a) * R, z = Math.cos(a) * R, s = (P / (P - z * 0.8)) * mix(tel ? 1 : 0.95, tel ? 1.55 : 1.05, unisci), y = H * (tel ? 0.03 : 0.065) + (z / (W * (tel ? 0.31 : 0.51))) * H * (tel ? 0.2 : 0.19) + Math.sin(a * 2 + p * 9) * H * 0.012 * (1 - unisci) + (1 - entra) * H * (0.9 + i * 0.12) + unisci * H * (tel ? 0.1 : 0.03);
+      const a = (i / n) * 6.2832 + rot, x = Math.sin(a) * R, z = Math.cos(a) * R, s = (P / (P - z * 0.8)) * mix(tel ? 1 : 0.95, tel ? 1.55 : 1.05, unisci), y = H * (tel ? 0.005 : 0.065) + (z / (W * (tel ? 0.31 : 0.51))) * H * (tel ? 0.2 : 0.19) + Math.sin(a * 2 + p * 9) * H * 0.012 * (1 - unisci) + (1 - entra) * H * (0.9 + i * 0.12) + unisci * H * (tel ? 0.1 : 0.03);
       e.style.transform = `translate3d(${x}px,${y}px,0) perspective(900px) rotateY(${Math.sin(a) * -34 * (1 - unisci)}deg) rotateZ(${Math.sin(a) * 5 * (1 - unisci) + unisci * (1 - cresce) * (i - 3) * 2.4}deg) scale(${s})`;
       e.style.zIndex = String(Math.round(20 + (z / (R || 1)) * 9)); e.style.opacity = unisci > 0.98 && cresce > 0.2 ? "0" : "1"; (e.lastElementChild as HTMLElement).style.opacity = String(mix(0.62, 0, Math.min(1, unisci + tratto(z / (R || 1), -1, 0.7))));
     });
     const scambio = tratto(p, 0.4, 0.44); q.uno.style.transform = `translate3d(0,${-dolce(scambio) * 105}%,0)`; q.due.style.transform = `translate3d(0,${(1 - esce(tratto(p, 0.43, 0.5))) * 130 - dolce(tratto(p, 0.64, 0.69)) * 235}%,0)`;
     q.t1.style.opacity = String(tratto(p, 0.02, 0.1) * (1 - tratto(p, 0.34, 0.38))); q.t2.style.opacity = String(tratto(p, 0.5, 0.55) * (1 - tratto(p, 0.62, 0.66))); q.t3.style.opacity = String(tratto(p, 0.71, 0.76)); q.tre.style.transform = `translate3d(0,${(1 - esce(tratto(p, 0.67, 0.75))) * 130}%,0)`;
-    const c = tratto(p, 0.45, 0.47), due = dolce(tratto(p, 0.64, 0.75)), { z, dx } = coppia(W, q.sola.offsetWidth), y = H * mix(0.14, tel ? 0.13 : 0.11, cresce);
+    const c = tratto(p, 0.45, 0.47), due = dolce(tratto(p, 0.64, 0.75)), { z, dx } = coppia(W, q.sola.offsetWidth), y = H * mix(0.14, tel ? 0.095 : 0.11, cresce);
     q.sola.style.opacity = String(c); q.sola.style.transform = `translate3d(${dx * due}px,${y}px,0) scale(${mix(mix(0.62, 1, cresce), z, due)})`;
-    q.sito.style.opacity = due > 0 ? "1" : "0"; q.sito.style.transform = `translate3d(${mix(-W * 0.95, -dx, due)}px,${y}px,0) scale(${z})`; q.lampo.style.opacity = q.lampo2.style.opacity = "0";
+    q.sito.style.visibility = due > 0 ? "visible" : "hidden"; q.sola.style.visibility = c > 0.5 ? "visible" : "hidden"; q.sito.style.opacity = "1"; q.sito.style.transform = `translate3d(${mix(-W * 0.95, -dx, due)}px,${y}px,0) scale(${z})`; q.lampo.style.opacity = q.lampo2.style.opacity = "0";
   }, []);
   const disegna = useCallback((vera: number, W: number, H: number) => {
     const v = via.current;
@@ -55,7 +55,7 @@ export function Giostra() {
         <Via comandi={via} />
         <button type="button" className="giostra-salta" onClick={() => via.current?.salta()}>Salta</button>
         <div className="sola sitino" data-g="sito" aria-hidden="true"><Sito stile="casa" /><div className="sola-lampo" data-g="lampo2" /></div>
-        <div className="sola" data-g="sola" aria-hidden="true"><b>La tua offerta</b><span>Scrivimi</span><div className="sola-lampo" data-g="lampo" /></div>
+        <div className="sola" data-g="sola" aria-hidden="true"><b>La tua offerta</b><a href="#contatti" tabIndex={-1} data-scelta="Landing page">Scrivimi</a><div className="sola-lampo" data-g="lampo" /></div>
       </div>
     </section>
   );

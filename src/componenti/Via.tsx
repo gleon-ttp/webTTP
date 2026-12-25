@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useImperativeHandle, useRef, type Ref } from "react";
-import { base, contatti } from "@/contenuti";
+import { base } from "@/contenuti";
 import { scena } from "./Fulmine";
 import { avanza, nuova, prepara } from "./motore";
 import { dolce, mix, tratto } from "./scorri";
@@ -45,10 +45,11 @@ export function Via({ comandi }: { comandi: Ref<Comandi> }) {
   }, []);
   const carta = useCallback((t: number, W: number, H: number) => {
     const s = m.current, el = sez.current, palco = el?.parentElement; if (!el || !palco) return; const pagine = [...palco.querySelectorAll<HTMLElement>(".sola")], w = pagine[0].offsetWidth, h = pagine[0].offsetHeight;
-    const tel = W / H < 0.8, v = t - CARICA, giu = dolce(tratto(v, -0.08, 0.5)), via = dolce(tratto(v, 2.15, 2.6)), y0 = H * (tel ? 0.13 : 0.11), trema = t < CARICA ? tratto(t, 0.25, CARICA) * 2.2 : 0, k = coppia(W, w), z = k.z * mix(1 + 0.03 * dolce(tratto(t, 0, CARICA)), tel ? 0.72 : 0.6, giu), dx = mix(k.dx, (w * z) / 2 + 8, giu), y = mix(y0, H / 2 - h * z * (tel ? 0.3 : 0.22), giu) + via * H * 0.5;
-    pagine.forEach((e, i) => { e.style.opacity = via > 0.99 ? "0" : "1"; e.style.transform = `translate3d(${(i ? dx : -dx) + Math.sin(t * 71 + i * 2) * trema}px,${y + Math.cos(t * 83 + i) * trema}px,0) perspective(1000px) rotateX(${giu * 24}deg) scale(${z})`; (e.lastElementChild as HTMLElement).style.opacity = String(t < CARICA ? tratto(t, 0.6, CARICA) ** 2 * 0.8 : Math.max(0, 0.8 - tratto(v, 0, 0.3))); });
+    // quando la scossa parte, le due pagine diventano luce e spariscono: nella via resta solo il fulmine
+    const tel = W / H < 0.8, v = t - CARICA, via = tratto(v, 0, 0.26), y = H * (tel ? 0.095 : 0.11), trema = t < CARICA ? tratto(t, 0.25, CARICA) * 2.2 : 0, k = coppia(W, w), z = k.z * (1 + 0.03 * dolce(tratto(t, 0, CARICA)) - 0.3 * dolce(via)), dx = k.dx * (1 - 0.5 * dolce(via));
+    pagine.forEach((e, i) => { e.style.visibility = via >= 1 ? "hidden" : "visible"; e.style.opacity = String(1 - via ** 2); e.style.transform = `translate3d(${(i ? dx : -dx) + Math.sin(t * 71 + i * 2) * trema}px,${y + Math.cos(t * 83 + i) * trema}px,0) scale(${z})`; (e.lastElementChild as HTMLElement).style.opacity = String(Math.min(1, tratto(t, 0.6, CARICA) ** 2 * 0.8 + via)); });
     const nota = palco.querySelector<HTMLElement>("[data-g=t3]"); if (nota) nota.style.opacity = String(1 - tratto(t, 0, 0.2));
-    const cx = W / 2, cy = H / 2 + y, a = cy - (h * z) / 2, b = cy + (h * z) / 2, mw = (w * z) / 2; s.origine = [cx, a + 6];
+    const cx = W / 2, cy = H / 2 + y, a = cy - (h * z) / 2, b = cy + (h * z) / 2, mw = (w * z) / 2; s.origine = [cx, mix(cy, H + 30, dolce(tratto(v, 0, 0.4)))];
     el.style.opacity = String(dolce(tratto(v, 0, 0.22))); el.style.visibility = v > 0 ? "visible" : "hidden"; palco.classList.toggle("in-viaggio", v > 0.24);
     if (v > 0) return;
     // la stessa carica fa il giro del sito, passa alla landing page e fa il giro anche di quella
@@ -109,7 +110,7 @@ export function Via({ comandi }: { comandi: Ref<Comandi> }) {
         <video ref={film} muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} />
         <canvas ref={tela} aria-hidden="true" />
         <div className="via-testo"><h3>Un cliente ti cerca</h3><p className="via-cerca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>aperto il lunedì</p></div>
-        <div className="via-testo via-fine"><h3>E trova te</h3><p>Scrivo pagine che rispondono a chi cerca su Google.</p><a className="bottone" href="#contatti">{contatti.whatsapp ? "Scrivimi" : "Parliamone"}</a></div>
+        <div className="via-testo via-fine"><h3>E trova te</h3><p>Scrivo pagine che rispondono a chi cerca su Google.</p></div>
     </div>
   );
 }

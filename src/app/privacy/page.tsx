@@ -13,8 +13,7 @@ export default function Privacy() {
         <h2>Chi tratta i dati</h2>
         <p>{contatti.nome || `Nome e indirizzo del titolare ${DA_CONFERMARE}`}. Per qualsiasi richiesta: {contatti.email || `email ${DA_CONFERMARE}`}.</p>
         <h2>Quali dati raccoglie questo sito</h2>
-        <p>Il sito non ha moduli che inviano dati a un server. Se scrivi con WhatsApp, email o telefono, ricevo quello che decidi di mandarmi e lo uso per risponderti.</p>
-        <p>Il nome che scrivi nella prova &quot;Il tuo sito&quot; resta nel tuo browser. Mi arriva solo se poi scegli di mandarmi il messaggio.</p>
+        <p>Il modulo dei contatti non invia dati a un server: prepara il messaggio e lo apre nel tuo WhatsApp o nella tua posta, e sei tu a mandarlo. Se scrivi con WhatsApp, email o telefono, ricevo quello che decidi di mandarmi e lo uso per risponderti.</p>
         <h2>Chi ospita il sito</h2>
         <p>Il fornitore di hosting può registrare dati tecnici come indirizzo IP e orario della visita. Fornitore: {DA_CONFERMARE}.</p>
         <h2>Per quanto tempo e con quali diritti</h2>

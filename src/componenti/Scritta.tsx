@@ -7,7 +7,7 @@ import { dolce } from "./scorri";
 /** Misure prese dalla scena 3D del film: riquadri delle lettere, linea dell'orizzonte, apertura della camera. */
 const viste = {
   telefono: { w: 1080, h: 2160, lettere: [[0.0704, 0.3593, 0.3704, 0.5722], [0.3778, 0.6519, 0.3778, 0.5722], [0.6556, 0.9296, 0.3833, 0.5704]], orizzonte: 0.5589, fuoco: 1.346 },
-  pc: { w: 1920, h: 1080, lettere: [[0.0704, 0.3593, 0.3704, 0.5722], [0.3778, 0.6519, 0.3778, 0.5722], [0.6556, 0.9296, 0.3833, 0.5704]], orizzonte: 0.56, fuoco: 1.4 },
+  pc: { w: 1920, h: 1080, lettere: [[0.0875, 0.35, 0.0741, 0.7037], [0.3667, 0.6, 0.1, 0.7], [0.6, 0.8333, 0.1259, 0.6963]], orizzonte: 0.6301, fuoco: 0.76 },
 } as const;
 const COLORI = [[0.8, 0.9, 1], [0.8, 0.9, 1], [1, 0.45, 0.12]];
 
@@ -19,9 +19,9 @@ void main(){
   float g=uv.y<yb?mix(-.4,0.,clamp((uv.y-yh)/(yb-yh),0.,1.)):.62*(uv.y-yb)/(1.-yb);
   vec2 ub=uv+cam*vec2(g,uv.y<yb?g:0.);vec3 fondo=texture2D(sfondo,ub).rgb,forza=1.-.5*premi+.45*luce;
   float terra=smoothstep(yb-.004,yb+.012,uv.y);fondo*=mix(1.,dot(zona(ub.x,.02),forza),terra*(1.-smoothstep(yb+.05,yb+.32,uv.y)));
-  if(uv.y>yb){float d=(yb-yh)/(uv.y-yh);vec2 q=vec2((ub.x-.5)*d,(1.-d)*geo.w);for(int i=0;i<4;i++){float t=onda[i].y;if(t<0.)continue;float r=length(q-vec2(onda[i].x-.5,0.))-t*.85,l=.035+t*.07;fondo+=(fondo*2.6+.16)*tinta[i]*exp(-r*r/(l*l))*onda[i].z;}}
+  if(uv.y>yb){float d=(yb-yh)/(uv.y-yh);vec2 q=vec2((ub.x-.5)*d,(1.-d)*geo.w);for(int i=0;i<4;i++){float t=onda[i].y;if(t<0.)continue;float r=length(q-vec2(onda[i].x-.5,0.))-t*.85,l=.035+t*.07;fondo+=(fondo*2.6+.16)*tinta[i]*exp(-r*r/(l*l))*onda[i].z;}fondo/=max(1.,max(fondo.r,max(fondo.g,fondo.b)));}
   vec3 z=step(vec3(.5),zona(uv.x,.004));float p=dot(z,premi);vec2 c=vec2(dot(z,cx),yb),pl=c+(uv-c)/(1.-.075*p);
-  vec2 ul=pl+cam*(texture2D(dati,pl).r-.5)*vec2(1.1,.5);ul=pl+cam*(texture2D(dati,ul).r-.5)*vec2(1.1,.5);
+  vec2 ul=pl+cam*(texture2D(dati,pl).r-.5)*vec2(.8,.3);ul=pl+cam*(texture2D(dati,ul).r-.5)*vec2(.8,.3);
   float m=texture2D(dati,ul).g,a=m*dot(z,step(vec3(.5),zona(pl.x,.004))),f=dot(z,forza);vec3 pieno=texture2D(scena,ul).rgb,alone=max(pieno-texture2D(sfondo,ul).rgb,0.)*(1.-m);
   alone*=max(0.,1.+dot(zona(uv.x,.12),1.7*luce-.7*premi));
   gl_FragColor=vec4(mix(fondo+alone,pieno*f,a),1.);}`;
@@ -44,7 +44,7 @@ export function Scritta() {
     const passo = (ora: number) => {
       giro = 0; if (!vivo) return; const dt = Math.min(0.04, (ora - prima) / 1000 || 0.016); prima = ora; t += dt;
       // la corsa del film si spegne piano, poi resta un respiro
-      zoom = 1.004 + 0.05 * (1 - Math.exp(-t / 1.5)); const calma = dolce(Math.min(1, t / 2.5)); conDito += (metaDito - conDito) * (1 - Math.exp(-dt * 4));
+      zoom = 1.004 + 0.04 * (1 - Math.exp(-t / 1.5)); const calma = dolce(Math.min(1, t / 2.5)); conDito += (metaDito - conDito) * (1 - Math.exp(-dt * 4));
       const mx = Math.sin(t * 0.55) * 0.5 * calma * (1 - conDito) + dito.x * conDito, my = Math.sin(t * 0.38 + 1) * 0.35 * calma * (1 - conDito) + dito.y * conDito;
       [mx, my].forEach((m, i) => { vel[i] += ((m - cam[i]) * 26 - vel[i] * 7.5) * dt; cam[i] += vel[i] * dt; });
       // finché nessuno tocca, ogni tanto le lettere si premono da sole: si capisce che sono tasti

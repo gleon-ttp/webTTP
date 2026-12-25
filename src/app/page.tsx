@@ -1,5 +1,5 @@
 import { Film } from "@/componenti/Apertura";
-import { Contatti } from "@/componenti/Contatti";
+import { Contatti, Scrivimi } from "@/componenti/Contatti";
 import { Piede, Testata } from "@/componenti/Cornice";
 import { Frasi } from "@/componenti/Frasi";
 import { Fulmine } from "@/componenti/Fulmine";
@@ -48,6 +48,7 @@ export default function Pagina() {
           <Oggetto />
         </section>
       </main>
+      <Scrivimi />
       <Piede />
     </>
   );

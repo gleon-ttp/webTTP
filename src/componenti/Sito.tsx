@@ -16,7 +16,7 @@ export function Sito({ stile }: { stile: Stile }) {
     <div className={`sito ${stile}`} style={{ "--l": `url(${base}/siti/${stile}_l.webp)`, "--v": `url(${base}/siti/${stile}_v.webp)` } as CSSProperties}>
       <div className="sito-foto" />
       <div className="sito-testa"><b>Il tuo nome</b><span>{menu.map((m) => <i key={m}>{m}</i>)}</span></div>
-      <div className="sito-corpo"><div className="sito-titolo">{s.titolo.map((t) => <span key={t}>{t}</span>)}</div><div className="sito-tasto">{s.tasto}</div></div>
+      <div className="sito-corpo"><div className="sito-titolo">{s.titolo.map((t) => <span key={t}>{t}</span>)}</div><a className="sito-tasto" href="#contatti" tabIndex={-1} data-scelta="Sito web">{s.tasto}</a></div>
     </div>
   );
 }
