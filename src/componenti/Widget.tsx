@@ -11,9 +11,9 @@ function Tela({ tipo, frase, piccolo = false }: { tipo: Effetto; frase: string; 
     const c = tela.current, g = c?.getContext("2d"); if (!c || !g) return;
     const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches, stile = getComputedStyle(document.documentElement), f = { titoli: stile.getPropertyValue("--f-titoli"), largo: stile.getPropertyValue("--f-largo") };
     const dito: Dito = { x: 0, y: 0, giu: 0 }; let meta = 0, t = 0, prima = 0, giro = 0, vivo = true, scena: ReturnType<typeof crea> | null = null;
-    const passo = (ora: number) => { giro = requestAnimationFrame(passo); if (!scena) return; const dt = Math.max(0, Math.min(0.05, (ora - prima) / 1000 || 0)); prima = ora; dito.giu += (meta - dito.giu) * (1 - Math.exp(-dt * 8)); t += dt; if (t >= scena.giro) t = 0; scena.disegna(t, dt, dito); };
+    const passo = (ora: number) => { giro = requestAnimationFrame(passo); if (!scena || (piccolo && ora - prima < 48)) return; const dt = Math.max(0, Math.min(0.06, (ora - prima) / 1000 || 0)); prima = ora; dito.giu += (meta - dito.giu) * (1 - Math.exp(-dt * 8)); t += dt; if (t >= scena.giro) t = 0; scena.disegna(t, dt, dito); };
     const misura = async () => {
-      const W = c.clientWidth, H = c.clientHeight; if (!W || !H) return; const d = Math.min(devicePixelRatio || 1, 2); await Promise.all([document.fonts.load(`600 40px ${f.titoli}`), document.fonts.load(`900 40px ${f.largo}`)]).catch(() => {}); if (!vivo) return;
+      const W = c.clientWidth, H = c.clientHeight; if (!W || !H) return; const d = Math.min(devicePixelRatio || 1, piccolo ? 1.5 : 2); await Promise.all([document.fonts.load(`600 40px ${f.titoli}`), document.fonts.load(`900 40px ${f.largo}`)]).catch(() => {}); if (!vivo) return;
       c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); scena = crea(tipo, g, W, H, frase, f, piccolo); scena.disegna(fermo ? scena.fermo : t, 0, dito);
     };
     const muovi = (e: globalThis.PointerEvent) => { const r = c.getBoundingClientRect(); dito.x = e.clientX - r.left; dito.y = e.clientY - r.top; meta = 1; }, via = () => { meta = 0; };
@@ -27,7 +27,7 @@ function Tela({ tipo, frase, piccolo = false }: { tipo: Effetto; frase: string; 
 /** Scrivi una frase, porta un effetto dentro il sito: la frase si anima. Si trascina, oppure basta toccarlo. */
 export function Widget() {
   const [testo, setTesto] = useState(""), [frase, setFrase] = useState(ESEMPIO), [tipo, setTipo] = useState<Effetto>("fulmine"), [sopra, setSopra] = useState(false), sito = useRef<HTMLDivElement>(null), presa = useRef<{ x: number; y: number; mosso: boolean } | null>(null);
-  useEffect(() => { const t = setTimeout(() => setFrase(testo.trim() || ESEMPIO), 350); return () => clearTimeout(t); }, [testo]);
+  useEffect(() => { const t = setTimeout(() => { setFrase(testo.trim() || ESEMPIO); dispatchEvent(new CustomEvent("ttp-frase", { detail: testo.trim() })); }, 350); return () => clearTimeout(t); }, [testo]);
   const metti = (k: Effetto, da: DOMRect) => {
     const el = sito.current; if (!el) return; setTipo(k); const a = el.getBoundingClientRect(); if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     el.animate([{ transform: `translate(${da.left - a.left}px,${da.top - a.top}px) scale(${da.width / a.width},${da.height / a.height})` }, { transform: "none" }], { duration: 620, easing: "cubic-bezier(.16,1,.3,1)" });

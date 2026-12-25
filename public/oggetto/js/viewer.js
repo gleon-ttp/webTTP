@@ -183,6 +183,23 @@ export class Viewer {
   zoomBy(k) { this.state.zoom = clamp(this.state.zoom * k, 0.6, 6); }
   ready(id = this.model.id) { const m = this.models[id]; return Object.keys(m.parts).length >= m.count; }
   finished(id = this.model.id) { const m = this.models[id]; return this.ready(id) && Object.values(m.parts).every((p) => p.fine); }
+  // Corrente sul logo: accende il materiale da dentro (0-1)
+  glow(k) { for (const p of Object.values(this.model.parts)) { const m = p.skin?.userData.mat; if (!m) continue; m.emissive.copy(m.color); m.emissiveIntensity = k * (m.color.b > 0.5 ? 0.42 : 0.7); } }
+  // Contorni visibili del logo in pixel del canvas: davanti, dietro e spigoli, ricavati dal disegno del marchio
+  edges() {
+    const M = this.model, P = Object.values(M.parts); if (!P.length) return [];
+    if (!this.box) { const b = this.box = new THREE.Box3(); for (const p of P) { p.skin.geometry.computeBoundingBox(); b.union(p.skin.geometry.boundingBox); } }
+    const { min: a, max: z } = this.box, k = (z.x - a.x) / 108, arc = (cx, cy, r, f, t, n) => Array.from({ length: n + 1 }, (_, i) => [cx + r * cos(f + ((t - f) * i) / n), cy + r * sin(f + ((t - f) * i) / n)]);
+    const T = (o) => [[0, 0], [34, 0], [34, 11], [22.5, 11], [22.5, 48], [11.5, 48], [11.5, 11], [0, 11]].map(([x, y]) => [x + o, y]);
+    this.shapes ??= [T(0), T(37), [[75, 0], ...arc(92, 16, 16, -PI / 2, PI / 2, 18), [86, 32], [75, 48]], arc(92, 16, 5.5, 0, -2 * PI, 18).slice(0, -1)];
+    const g = P[0].group; g.updateWorldMatrix(true, false); const eye = g.worldToLocal(this.camera.position.clone()), at = (x, y, d) => { const p = V(a.x + x * k, z.y - y * k, d).applyMatrix4(g.matrixWorld).project(this.camera); return [((p.x + 1) / 2) * this.w, ((1 - p.y) / 2) * this.h]; }, out = [];
+    for (const s of this.shapes) {
+      const n = s.length, side = s.map(([x, y], i) => { const [u, v] = s[(i + 1) % n], nx = v - y, ny = -(u - x); return nx * (eye.x - (a.x + x * k)) - ny * (eye.y - (z.y - y * k)) > 0; });
+      for (const [d, face] of [[z.z, eye.z > z.z], [a.z, eye.z < a.z]]) { let run = null; for (let i = 0; i < n; i++) { if (face || side[i]) { run ??= [at(...s[i], d)]; run.push(at(...s[(i + 1) % n], d)); } else if (run) { out.push(run); run = null; } } if (run) out.push(run); }
+      for (let i = 0; i < n; i++) { const p = s[(i + n - 1) % n], c = s[i], q = s[(i + 1) % n], turn = abs(turnOf(Math.atan2(q[1] - c[1], q[0] - c[0]) - Math.atan2(c[1] - p[1], c[0] - p[0]))); if (turn > 0.5 && (side[i] || side[(i + n - 1) % n])) out.push([at(...c, z.z), at(...c, a.z)]); }
+    }
+    return out;
+  }
   // Punto dell'oggetto in pixel del canvas, per le etichette HTML
   project(part, x, y, z) { const p = V(x, y, z); this.model.parts[part].group.localToWorld(p); p.project(this.camera); return [((p.x + 1) / 2) * this.w, ((1 - p.y) / 2) * this.h]; }
 

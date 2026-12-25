@@ -5,7 +5,7 @@ import { Marchio } from "./Marchio";
 const voci = [
   ["/#il-tuo-sito", "Il tuo sito"],
   ["/#google", "Farsi trovare"],
-  ["/#metodo", "Come lavoro"],
+  ["/#prova", "Prova"],
 ] as const;
 
 export function Testata() {

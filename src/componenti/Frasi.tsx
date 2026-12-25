@@ -44,9 +44,11 @@ export function Frasi() {
     pezzi.current.lett2.forEach((e, i) => { const k = molla(tratto(e2, i * 0.028, 0.58 + i * 0.028)); e.style.transform = `translateY(${(1 - k) * 120}%) rotate(${(1 - k) * 14}deg)`; });
     q.due.style.transform = `translateY(${-dolce(u2) * 40}%) scale(${1 + dolce(u2) * 0.25})`; q.due.style.opacity = String(1 - u2);
     const xa = mix(-0.04, 1.04, dolce(a)) * W, xb = mix(-0.04, 1.04, dolce(b)) * W;
-    const taglia = (e: HTMLElement, x: number, k: number) => { e.style.clipPath = k <= 0 ? "inset(-30% 100% -30% 0)" : k >= 1 ? "none" : `inset(-30% calc(100% - ${x}px) -30% 0)`; };
-    taglia(q.pb, xa, a); taglia(q.pc, xb, b); q.pa.style.clipPath = a >= 1 ? "inset(0 0 0 100%)" : `inset(-30% 0 -30% ${Math.max(0, xa)}px)`; if (a >= 1) q.pb.style.clipPath = b >= 1 ? "inset(0 0 0 100%)" : `inset(-30% 0 -30% ${Math.max(0, xb)}px)`;
-    const dentro = (x: number) => W / 2 + (x - W / 2) / sc; taglia(q.sb, dentro(xa), a); taglia(q.sc, dentro(xb), b);
+    // tende che scorrono una sull'altra: solo spostamenti, niente ridisegni, quindi fluido anche sul telefono
+    const tenda = (e: HTMLElement, dx: number, vista: boolean) => { e.style.visibility = vista ? "" : "hidden"; if (!vista) return; e.style.transform = `translate3d(${dx}px,0,0)`; (e.firstElementChild as HTMLElement).style.transform = `translate3d(${-dx}px,0,0)`; };
+    const da = (x: number, k: number) => (k >= 1 ? 0 : Math.min(0, x - W)), oltre = (x: number, k: number) => (k <= 0 ? 0 : Math.max(0, x));
+    tenda(q.pa, oltre(xa, a), a < 1); tenda(q.pb, b > 0 ? oltre(xb, b) : da(xa, a), a > 0 && b < 1); tenda(q.pc, da(xb, b), b > 0);
+    const dentro = (x: number) => W / 2 + (x - W / 2) / sc; tenda(q.sb, da(dentro(xa), a), a > 0 && b < 1); tenda(q.sc, da(dentro(xb), b), b > 0);
     const x = a > 0 && a < 1 ? xa : b > 0 && b < 1 ? xb : -1; q.lama.style.opacity = x < 0 ? "0" : "1"; q.lama.style.transform = `translateX(${x}px)`;
 
     // 3. "Come lo vuoi tu": il sito è diventato tutto lo schermo e la frase è il suo titolo
@@ -72,9 +74,9 @@ export function Frasi() {
       <div className="palco" aria-hidden="true">
         <div className="frase uno" data-n="uno"><span data-larga="0.88">{lettere("Il tuo sito")}</span></div>
         <div className="frase due" data-n="due">
-          <div className="strato a" data-n="pa"><span data-larga="0.91">{lettere("Personalizzabile")}</span></div>
-          <div className="strato b" data-n="pb"><span data-larga="0.91">Personalizzabile</span></div>
-          <div className="strato c" data-n="pc"><span data-larga="0.91">Personalizzabile</span></div>
+          <div className="strato a" data-n="pa"><div><span data-larga="0.91">{lettere("Personalizzabile")}</span></div></div>
+          <div className="strato b" data-n="pb"><div><span data-larga="0.91">Personalizzabile</span></div></div>
+          <div className="strato c" data-n="pc"><div><span data-larga="0.91">Personalizzabile</span></div></div>
         </div>
         <div className="schermo" data-n="schermo">
           <Sito stile="casa" /><div className="velo" data-n="sb"><Sito stile="dolce" /></div><div className="velo" data-n="sc"><Sito stile="barbiere" /></div><div className="buio" data-n="buio" />
