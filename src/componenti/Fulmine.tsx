@@ -26,7 +26,7 @@ export function Fulmine() {
     let W = 0, H = 0, d = 1, tel = false, punti: [number, number][] = [], luci: { e: HTMLElement; y: number }[] = [], ultimo = 0, T = 0, punta = -1, en = 0, eta = 0, calma = 0, sy = scrollY, giro = 0;
     let scintille: { x: number; y: number; u: number; v: number; t: number }[] = [];
     const misura = () => {
-      W = innerWidth; H = innerHeight; tel = W < 760; d = Math.min(devicePixelRatio || 1, W < 760 ? 1.75 : 2, Math.sqrt(2.6e6 / (W * H))); c.width = W * d; c.height = H * d; punti = [];
+      W = innerWidth; H = innerHeight; tel = W < 760; d = Math.min(devicePixelRatio || 1, W < 760 ? 1.75 : 2, Math.sqrt(1.9e6 / (W * H))); c.width = W * d; c.height = H * d; punti = [];
       document.querySelectorAll<HTMLElement>("[data-filo]").forEach((e) => { const r = e.getBoundingClientRect(); ((W <= 900 && e.dataset.filoT) || e.dataset.filo || "").trim().split(/\s+/).forEach((t) => { const [x, y] = t.split(",").map(Number), Y = r.top + scrollY + r.height * y; if (!punti.length || Y > punti[punti.length - 1][1] + 2) punti.push([r.left + r.width * x, Y]); }); });
       luci = [...document.querySelectorAll<HTMLElement>("[data-luce]")].map((e) => { const r = e.getBoundingClientRect(); return { e, y: r.top + scrollY + Math.min(r.height * 0.4, 130) }; });
     };
