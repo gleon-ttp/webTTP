@@ -32,13 +32,21 @@ export function Contatti() {
   );
 }
 
-/** Sempre a portata di dito: compare dopo l'apertura e sparisce quando il modulo è già a schermo. */
+/** Un pulsante alla volta: questo compare solo quando nella scena non ce n'è già un altro da toccare. */
 export function Scrivimi() {
   const [vista, setVista] = useState(false);
   useEffect(() => {
-    const dentro = new Set<Element>(), e = [...document.querySelectorAll(".apertura, .contatti")]; let primo = false;
-    const oss = new IntersectionObserver((v) => { v.forEach((x) => (x.isIntersecting ? dentro.add(x.target) : dentro.delete(x.target))); primo = true; setVista(primo && !dentro.size); }, { rootMargin: "-25% 0px" });
-    e.forEach((x) => oss.observe(x)); return () => oss.disconnect();
+    let vuoto = 0; const PASSO = 150;
+    const giro = setInterval(() => {
+      if (document.hidden) return;
+      const altri = document.documentElement.classList.contains("film") || [...document.querySelectorAll<HTMLElement>(".apertura .bottone, .sito-tasto, .sola > a, .modulo")].some((e) => {
+        const r = e.getBoundingClientRect(), x = r.left + r.width / 2; if (e.matches(".modulo")) return r.top < innerHeight * 0.75; /* dal modulo in giù non serve più */
+        const y = r.top + r.height / 2; return y > 0 && y < innerHeight && x > 0 && x < innerWidth && e.contains(document.elementFromPoint(x, y));
+      });
+      // un attimo di attesa, così non lampeggia mentre un sito prende il posto dell'altro
+      vuoto = altri ? 0 : vuoto + PASSO; setVista(vuoto > 550);
+    }, PASSO);
+    return () => clearInterval(giro);
   }, []);
   return <a className={vista ? "bottone scrivimi vista" : "bottone scrivimi"} href="#contatti" tabIndex={vista ? 0 : -1} aria-hidden={!vista}>Chiedi un preventivo</a>;
 }

@@ -33,7 +33,7 @@ export function Giostra() {
     q.t1.style.opacity = String(tratto(p, 0.02, 0.1) * (1 - tratto(p, 0.34, 0.38))); q.t2.style.opacity = String(tratto(p, 0.5, 0.55) * (1 - tratto(p, 0.62, 0.66))); q.t3.style.opacity = String(tratto(p, 0.71, 0.76)); q.tre.style.transform = `translate3d(0,${(1 - esce(tratto(p, 0.67, 0.75))) * 130}%,0)`;
     const c = tratto(p, 0.45, 0.47), due = dolce(tratto(p, 0.64, 0.75)), { z, dx } = coppia(W, q.sola.offsetWidth), y = H * mix(0.14, tel ? 0.095 : 0.11, cresce);
     q.sola.style.opacity = String(c); q.sola.style.transform = `translate3d(${dx * due}px,${y}px,0) scale(${mix(mix(0.62, 1, cresce), z, due)})`;
-    q.sito.style.visibility = due > 0 ? "visible" : "hidden"; q.sola.style.visibility = c > 0.5 ? "visible" : "hidden"; q.sito.style.opacity = "1"; q.sito.style.transform = `translate3d(${mix(-W * 0.95, -dx, due)}px,${y}px,0) scale(${z})`; q.lampo.style.opacity = q.lampo2.style.opacity = "0";
+    q.sito.style.visibility = due > 0 ? "visible" : "hidden"; q.sola.style.visibility = c > 0.5 ? "visible" : "hidden"; q.sito.style.opacity = "1"; q.tasto.style.opacity = String(1 - tratto(due, 0, 0.25)); q.tasto.style.visibility = due > 0.25 ? "hidden" : "inherit"; q.sito.style.transform = `translate3d(${mix(-W * 0.95, -dx, due)}px,${y}px,0) scale(${z})`; q.lampo.style.opacity = q.lampo2.style.opacity = "0";
   }, []);
   const disegna = useCallback((vera: number, W: number, H: number) => {
     const v = via.current;
@@ -55,7 +55,7 @@ export function Giostra() {
         <Via comandi={via} />
         <button type="button" className="giostra-salta" onClick={() => via.current?.salta()}>Salta</button>
         <div className="sola sitino" data-g="sito" aria-hidden="true"><Sito stile="casa" /><div className="sola-lampo" data-g="lampo2" /></div>
-        <div className="sola" data-g="sola" aria-hidden="true"><b>La tua offerta</b><a href="#contatti" tabIndex={-1} data-scelta="Landing page">Scrivimi</a><div className="sola-lampo" data-g="lampo" /></div>
+        <div className="sola" data-g="sola" aria-hidden="true"><b>La tua offerta</b><a href="#contatti" tabIndex={-1} data-scelta="Landing page" data-g="tasto">Scrivimi</a><div className="sola-lampo" data-g="lampo" /></div>
       </div>
     </section>
   );
