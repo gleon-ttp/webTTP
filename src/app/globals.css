@@ -93,7 +93,9 @@ h1 { font-size: clamp(38px, 4.9vw, 88px); line-height: 1.01; letter-spacing: -0.
 .widget-scelte canvas { position: absolute; inset: 0 0 32px; width: 100%; height: calc(100% - 32px); } .widget-scelte span { position: absolute; inset: auto 0 0; height: 32px; display: grid; place-items: center; background: #141a1d; font-size: 16px; font-weight: 500; }
 
 /* Sito web, landing page: la giostra */
-.giostra { position: relative; height: 400svh; } .giostra-arrivo { position: absolute; top: 215svh; } .giostra-palco { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; } .giostra-palco > * { grid-area: 1 / 1; }
+.giostra { position: relative; height: 340svh; } .giostra-arrivo { position: absolute; top: 200svh; }
+.giostra-salta { position: absolute; z-index: 60; right: var(--lato); bottom: 28px; display: none; font: 500 17px var(--f-testi); color: var(--lampada); background: #0a0d0ecc; border: 1px solid #f3efe866; border-radius: 4px; padding: 12px 20px; cursor: pointer; } .in-corso .giostra-salta { display: block; }
+.arrivata > .via-palco { animation: arriva 0.45s; } @keyframes arriva { from { opacity: 0; } } .giostra-palco { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; } .giostra-palco > * { grid-area: 1 / 1; }
 .giostra-parola { z-index: 20; overflow: hidden; padding: 0 0.06em 0.12em; font-size: min(23.5vw, 50svh); font-weight: 600; line-height: 1; letter-spacing: -0.055em; white-space: nowrap; translate: 0 -14svh; } .giostra-parola span { display: block; will-change: transform; } .giostra-parola.seconda { font-size: min(15.6vw, 36svh); translate: 0 -25svh; } .js .seconda span { transform: translateY(130%); }
 .giostra-nota { z-index: 40; align-self: end; margin: 0 20px 6svh; font-size: clamp(20px, 2vw, 32px); text-align: center; } .js .giostra-nota { opacity: 0; }
 .carta, .sola { position: relative; width: clamp(168px, 23vw, 420px); aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; will-change: transform; box-shadow: 0 24px 60px #000a; container-type: size; }
@@ -105,7 +107,7 @@ h1 { font-size: clamp(38px, 4.9vw, 88px); line-height: 1.01; letter-spacing: -0.
 .carta.griglia i { top: 38cqh; width: 27cqw; height: 48cqh; opacity: 1; background: var(--casa) 88% 78% / 500%; } .griglia i:nth-of-type(2) { left: 36.5cqw; background-position: 99% 80% !important; } .griglia i:nth-of-type(3) { left: 66cqw; background-position: 60% 40% !important; } .carta.griglia i:nth-of-type(4) { display: none; }
 .carta.terra i { width: 60cqw; top: 46cqh; height: 13cqh; } .terra i:nth-of-type(2) { top: 64cqh !important; } .terra i:nth-of-type(n + 3) { display: none !important; }
 .sola { z-index: 39; width: min(56vw, 78svh); aspect-ratio: 16 / 10; background: var(--sola) 100% 50% / cover; box-shadow: 0 0 0 1px #ffffff2e, 0 40px 120px #000; } .js .sola { opacity: 0; } .sola b { position: absolute; left: 6cqw; top: 24cqh; width: 5.6em; font: 600 10cqw/0.95 var(--f-titoli); letter-spacing: -0.04em; } .sola span { position: absolute; left: 6cqw; bottom: 16cqh; padding: 2.4cqw 5cqw; border-radius: 0.6cqw; background: var(--arancio); color: #140700; font-weight: 600; font-size: max(16px, 3.2cqw); } .sola-lampo { position: absolute; inset: 0; background: #dbe9ff; opacity: 0; }
-@media (max-aspect-ratio: 4/5) { .carta { width: 47vw; aspect-ratio: 4 / 5; } .giostra-parola { translate: 0 -10svh; } .giostra-parola.seconda { translate: 0 -33svh; } .sola { width: min(74vw, 40svh); aspect-ratio: 4 / 5.4; background-image: linear-gradient(#0a0508, #0a050800 50%), var(--sola); background-position: 0 0, 94% 50%; background-size: 100% 100%, cover; } .sola b { top: 8cqh; font-size: 15cqw; } .sola span { bottom: 7cqh; font-size: 6cqw; padding: 4cqw 8cqw; } }
+@media (max-aspect-ratio: 4/5) { .carta { width: min(33vw, 20svh); aspect-ratio: 4 / 5; } .giostra-parola { translate: 0 -10svh; } .giostra-parola.seconda { translate: 0 -33svh; } .sola { width: min(74vw, 40svh); aspect-ratio: 4 / 5.4; background-image: linear-gradient(#0a0508, #0a050800 50%), var(--sola); background-position: 0 0, 94% 50%; background-size: 100% 100%, cover; } .sola b { top: 8cqh; font-size: 15cqw; } .sola span { bottom: 7cqh; font-size: 6cqw; padding: 4cqw 8cqw; } }
 
 /* La via di notte */
 .giostra-palco > .via-palco { position: absolute; z-index: 38; inset: 0; overflow: hidden; background: #05080d; } .js .via-palco { visibility: hidden; } .via-palco.ferma video { display: none; } .in-viaggio > .carta, .in-viaggio > .giostra-parola { visibility: hidden; } .via-palco picture, .via-palco img, .via-palco video, .via-palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .js .via-palco:not(.ferma) picture { display: none; }
@@ -133,7 +135,7 @@ h1 { font-size: clamp(38px, 4.9vw, 88px); line-height: 1.01; letter-spacing: -0.
 
 @media (max-width: 900px) {
   .testata { padding: 12px var(--lato); } .testata nav { display: none; }
-  .contatti { grid-template-columns: 1fr; gap: 90px; } .oggetto { position: relative; top: 0; width: 88%; margin: 0 auto; max-height: 50svh; aspect-ratio: 6 / 5; }
+  .contatti { grid-template-columns: minmax(0, 1fr); gap: 90px; } .oggetto { position: relative; top: 0; width: 100vw; margin: 0 0 0 calc(var(--lato) * -1); height: min(82vw, 46svh); max-height: none; aspect-ratio: auto; }
   .piede nav { margin-left: 0; }
 }
 @media (max-width: 900px) { .contatti, .widget { padding-right: max(32px, 5.4vw); } }

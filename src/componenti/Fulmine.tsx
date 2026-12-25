@@ -11,7 +11,7 @@ type Riga = { da: [number, number]; a: [number, number]; forza: number };
 /** Una sezione può prendere il comando e dire lei dove passa la scarica (coordinate dello schermo). */
 type Traccia = { p: [number, number, number][]; forza: number };
 /** bordi: i contorni del logo 3D (a pezzi, in coordinate dello schermo) e il punto in cui il fulmine lo colpisce */
-export const scena: { capo: string; righe: Riga[] | null; luce: [number, number, number]; traccia: Traccia | null; bordi: { linee: [number, number][][]; colpo: [number, number]; largo: number } | null; carica: number } = { capo: "", righe: null, luce: [0, 0, 0], traccia: null, bordi: null, carica: 0 };
+export const scena: { capo: string; righe: Riga[] | null; luce: [number, number, number]; traccia: Traccia | null; bordi: { linee: [number, number][][]; colpo: [number, number]; largo: number } | null; carica: number; salto: boolean } = { capo: "", righe: null, luce: [0, 0, 0], traccia: null, bordi: null, carica: 0, salto: false };
 
 const caso = (a: number, b: number) => { let h = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 /* Rumore spezzato lungo il filo e morbido nel tempo: è quello che lo fa sembrare corrente vera */

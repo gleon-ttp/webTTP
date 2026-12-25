@@ -19,7 +19,7 @@ export function Oggetto() {
       const alto = linee[1]?.reduce((a, b) => (b[1] < a[1] ? b : a)) ?? [r.left + r.width / 2, r.top], xs = linee.flat().map((p) => p[0]); scena.bordi = { linee, colpo: alto, largo: Math.max(...xs) - Math.min(...xs) }; v.glow(scena.carica * (0.85 + 0.15 * Math.sin(performance.now() / 70)));
     };
     const vista = new IntersectionObserver((e) => { vicino = e[e.length - 1].isIntersecting; cancelAnimationFrame(giro); if (vicino) giro = requestAnimationFrame(passo); else scena.bordi = null; }); vista.observe(el);
-    const apri = () => { try { v = window.ttpOggetto?.(el, () => { ok = true; setPronto(true); }, () => { ok = false; setPronto(false); }); v?.show("ttp"); if (v && innerWidth < 900) v.state.zoom = innerWidth < 600 ? 1.45 : 1.1; } catch { setPronto(false); } };
+    const apri = () => { try { v = window.ttpOggetto?.(el, () => { ok = true; setPronto(true); }, () => { ok = false; setPronto(false); }); v?.show("ttp"); if (v) v.state.zoom = 0.94; /* girandolo in ogni verso ci sta sempre intero */ } catch { setPronto(false); } };
     const oss = new IntersectionObserver((voci) => { const e = voci[voci.length - 1];
       if (!e.isIntersecting) return; oss.disconnect(); if (window.ttpOggetto) return apri();
       addEventListener("ttp-oggetto", apri, { once: true }); const s = document.createElement("script"); s.type = "module"; s.src = `${base}/oggetto/js/main.js`; document.head.append(s);
