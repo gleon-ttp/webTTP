@@ -23,7 +23,7 @@ export function Fulmine() {
   const tela = useRef<HTMLCanvasElement>(null), alone = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const c = tela.current, al = alone.current, g = c?.getContext("2d"); if (!c || !al || !g || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let W = 0, H = 0, d = 1, tel = false, punti: [number, number][] = [], luci: { e: HTMLElement; y: number }[] = [], ultimo = 0, T = 0, punta = -1, en = 0, sy = scrollY, giro = 0;
+    let W = 0, H = 0, d = 1, tel = false, punti: [number, number][] = [], luci: { e: HTMLElement; y: number }[] = [], ultimo = 0, T = 0, punta = -1, en = 0, eta = 0, calma = 0, sy = scrollY, giro = 0;
     let scintille: { x: number; y: number; u: number; v: number; t: number }[] = [];
     const misura = () => {
       W = innerWidth; H = innerHeight; tel = W < 760; d = Math.min(devicePixelRatio || 1, W < 760 ? 1.75 : 2, Math.sqrt(2.6e6 / (W * H))); c.width = W * d; c.height = H * d; punti = [];
@@ -68,23 +68,24 @@ export function Fulmine() {
       } else if (punti.length) {
         const y0 = Math.max(punti[0][1], sy - 40), y1 = Math.min(punta, punti[punti.length - 1][1]);
         if (y1 - y0 > 6 && y0 < sy + H) {
-          const amp = tel ? 9 : 30, q = scarica((s) => [xDi(y0 + s), y0 + s - sy], y1 - y0, () => [1, 0], amp, (tel ? 0.85 : 1.15) * (1 + en * 0.35), 0.85 + en * 0.15, 0, y0); [lx, ly] = q; lf = 0.75 + en * 0.25;
-          if (en > 0.12 && scintille.length < 90) for (let i = 0; i < 1 + en * 4; i++) { const a = Math.random() * 6.28, r = 60 + Math.random() * 260; scintille.push({ x: lx, y: ly + sy, u: Math.cos(a) * r, v: Math.sin(a) * r - 60, t: 0.25 + Math.random() * 0.45 }); }
-          const gr = g.createRadialGradient(lx, ly, 0, lx, ly, 46); gr.addColorStop(0, "#ffffffcc"); gr.addColorStop(0.18, "#a9ceff80"); gr.addColorStop(1, "#4f97ff00"); g.globalAlpha = 0.6 + en * 0.4; g.fillStyle = gr; g.fillRect(lx - 46, ly - 46, 92, 92);
+          const amp = tel ? 9 : 30, q = scarica((s) => [xDi(y0 + s), y0 + s - sy], y1 - y0, () => [1, 0], amp, (tel ? 0.85 : 1.15) * (1 + en * 0.35), (0.85 + en * 0.15) * (1 - calma), 0, y0); [lx, ly] = q; lf = (0.75 + en * 0.25) * (1 - calma);
+          if (en > 0.12 && calma < 0.3 && scintille.length < 90) for (let i = 0; i < 1 + en * 4; i++) { const a = Math.random() * 6.28, r = 60 + Math.random() * 260; scintille.push({ x: lx, y: ly + sy, u: Math.cos(a) * r, v: Math.sin(a) * r - 60, t: 0.25 + Math.random() * 0.45 }); }
+          const gr = g.createRadialGradient(lx, ly, 0, lx, ly, 46); gr.addColorStop(0, "#ffffffcc"); gr.addColorStop(0.18, "#a9ceff80"); gr.addColorStop(1, "#4f97ff00"); g.globalAlpha = (0.6 + en * 0.4) * (1 - calma); g.fillStyle = gr; g.fillRect(lx - 46, ly - 46, 92, 92);
         }
       }
-      // in fondo: il fulmine tocca il logo e la corrente corre su tutti i suoi bordi
+      // in fondo: il fulmine tocca il logo, la corrente corre una volta su tutti i bordi e si spegne; riparte solo se il logo esce dallo schermo e torna
       const bo = scena.bordi, arrivato = !!bo && !scena.capo && !scena.righe && punti.length > 0 && punta >= punti[punti.length - 1][1] - 2;
-      scena.carica = arrivato ? Math.min(1, scena.carica + dt / 1.1) : Math.max(0, scena.carica - dt / 0.5);
+      if (!bo) eta = 0; else if (arrivato || eta > 0) eta += dt;
+      const resta = 1 - Math.min(1, Math.max(0, (eta - 2) / 0.9)), corre = Math.min(1, eta / 1.1); scena.carica = corre * resta; calma += ((arrivato && eta > 2 ? 1 : 0) - calma) * (1 - Math.exp(-dt * 4));
       if (bo && scena.carica > 0) {
-        const [cx, cy] = bo.colpo, R = scena.carica * bo.largo * 1.15, dl = Math.hypot(cx - lx, cy - ly); if (arrivato && dl > 6 && lf > 0) { const x0 = lx, y0 = ly; scarica((s) => [x0 + ((cx - x0) * s) / dl, y0 + ((cy - y0) * s) / dl], dl, () => [-(cy - y0) / dl, (cx - x0) / dl], 7, tel ? 0.95 : 1.3, 1, 5, 0); }
+        const [cx, cy] = bo.colpo, R = corre * bo.largo * 1.15, dl = Math.hypot(cx - lx, cy - ly); if (arrivato && dl > 6 && lf > 0) { const x0 = lx, y0 = ly; scarica((s) => [x0 + ((cx - x0) * s) / dl, y0 + ((cy - y0) * s) / dl], dl, () => [-(cy - y0) / dl, (cx - x0) / dl], 7, tel ? 0.95 : 1.3, resta, 5, 0); }
         const T0 = T; T = T0 + ora * 0.007; bo.linee.forEach((l, n) => {
-          let pezzo: [number, number][] = [], s = 0; const via = () => { linea(pezzo, tel ? 0.62 : 0.9, 0.95); pezzo = []; };
+          let pezzo: [number, number][] = [], s = 0; const via = () => { linea(pezzo, tel ? 0.62 : 0.9, 0.95 * resta); pezzo = []; };
           for (let i = 1; i < l.length; i++) { const [ax, ay] = l[i - 1], [bx, by] = l[i], L = Math.hypot(bx - ax, by - ay), nx = -(by - ay) / (L || 1), ny = (bx - ax) / (L || 1); for (let u = i === 1 ? 0 : 5; u <= L; u += 5) { const x = ax + ((bx - ax) * u) / (L || 1), y = ay + ((by - ay) * u) / (L || 1); if (Math.hypot(x - cx, y - cy) < R) { const m2 = scarto((s + u) * 1.5 + n * 700, T, 90) * (tel ? 2.6 : 4.2); pezzo.push([x + nx * m2, y + ny * m2]); } else if (pezzo.length) via(); } s += L; }
           via();
-          const k = Math.floor(ora / 160) + n * 13; if (caso(k, 3) < 0.5 && l.length > 1) { const [x, y] = l[Math.floor(caso(k, 4) * l.length)]; if (Math.hypot(x - cx, y - cy) < R) { const an = caso(k, 6) * 6.28, r = (tel ? 24 : 46) * (0.5 + caso(k, 7)); linea(Array.from({ length: 7 }, (_, i) => [x + (Math.cos(an) * r * i) / 6 + scarto(i * 12 + n * 50, T, 95) * 5 * (i / 6), y + (Math.sin(an) * r * i) / 6 + scarto(i * 12 + n * 50, T, 97) * 5 * (i / 6)]), 0.45, 0.8); } }
+          const k = Math.floor(ora / 160) + n * 13; if (caso(k, 3) < 0.5 && l.length > 1) { const [x, y] = l[Math.floor(caso(k, 4) * l.length)]; if (Math.hypot(x - cx, y - cy) < R) { const an = caso(k, 6) * 6.28, r = (tel ? 24 : 46) * (0.5 + caso(k, 7)); linea(Array.from({ length: 7 }, (_, i) => [x + (Math.cos(an) * r * i) / 6 + scarto(i * 12 + n * 50, T, 95) * 5 * (i / 6), y + (Math.sin(an) * r * i) / 6 + scarto(i * 12 + n * 50, T, 97) * 5 * (i / 6)]), 0.45, 0.8 * resta); } }
         }); T = T0;
-        if (scena.carica < 1 && scintille.length < 140) for (let i = 0; i < 5; i++) { const a = Math.random() * 6.28, r = 120 + Math.random() * 380; scintille.push({ x: cx, y: cy + sy, u: Math.cos(a) * r, v: Math.sin(a) * r - 120, t: 0.4 + Math.random() * 0.6 }); }
+        if (corre < 1 && scintille.length < 140) for (let i = 0; i < 5; i++) { const a = Math.random() * 6.28, r = 120 + Math.random() * 380; scintille.push({ x: cx, y: cy + sy, u: Math.cos(a) * r, v: Math.sin(a) * r - 120, t: 0.4 + Math.random() * 0.6 }); }
         lx = lx + (cx - lx) * scena.carica; ly = ly + (cy + bo.largo * 0.2 - ly) * scena.carica; lf = Math.max(lf, scena.carica);
       }
       scintille = scintille.filter((s) => { s.t -= dt; s.x += s.u * dt; s.y += s.v * dt; s.v += 620 * dt; if (s.t <= 0) return false; g.globalAlpha = Math.min(1, s.t * 4); g.strokeStyle = "#ffb468"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(s.x, s.y - sy); g.lineTo(s.x - s.u * 0.022, s.y - sy - s.v * 0.022); g.stroke(); return true; });

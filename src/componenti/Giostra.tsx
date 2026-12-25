@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, type CSSProperties } from "react";
 import { base } from "@/contenuti";
 import { scena } from "./Fulmine";
+import { Via, type Comandi } from "./Via";
 import { dolce, mix, tratto, useScorri } from "./scorri";
 
 const pagine = [["Il tuo nome", "foto"], ["Chi siamo", "chiara"], ["Cosa facciamo", "foto due"], ["I lavori", "griglia"], ["Domande", "righe"], ["Dove siamo", "foto tre"], ["Contatti", "terra"]] as const;
@@ -10,10 +11,12 @@ const esce = (x: number) => 1 - (1 - x) ** 3;
 
 /** Un sito sono tante pagine: girano attorno alla parola, davanti e dietro. Poi il fulmine le fonde in una sola: la landing page. */
 export function Giostra() {
-  const sez = useRef<HTMLElement>(null), pezzi = useRef<{ carte: HTMLElement[]; q: Record<string, HTMLElement> } | null>(null), mia = useRef(false);
+  const sez = useRef<HTMLElement>(null), pezzi = useRef<{ carte: HTMLElement[]; q: Record<string, HTMLElement> } | null>(null), mia = useRef(false), via = useRef<Comandi>(null);
   useEffect(() => () => { if (mia.current) scena.righe = null; }, []);
-  const disegna = useCallback((p: number, W: number, H: number) => {
-    const el = sez.current; if (!el) return;
+  const disegna = useCallback((vera: number, W: number, H: number) => {
+    const el = sez.current; if (!el) return; const p = vera / 0.875, v = via.current; // a 0.7 la landing page è pronta, il resto è margine mentre il viaggio va da solo
+    if (vera > 0.7 && vera < 1) { if (mia.current) { mia.current = false; scena.righe = null; } v?.vai(); } else if (vera >= 1) v?.lascia(); else if (vera < 0.64) v?.torna();
+    if (v?.attivo()) return;
     pezzi.current ??= { carte: [...el.querySelectorAll<HTMLElement>(".carta")], q: Object.fromEntries([...el.querySelectorAll<HTMLElement>("[data-g]")].map((e) => [e.dataset.g, e])) };
     const { carte, q } = pezzi.current, tel = W / H < 0.8, n = carte.length, entra = esce(tratto(p, -0.15, 0.14)), unisci = dolce(tratto(p, 0.52, 0.66)), cresce = esce(tratto(p, 0.66, 0.8)), rot = p * 7.4 + unisci * 2.2, R = W * (tel ? 0.62 : 0.42) * (1 - unisci), P = W * (tel ? 1.7 : 1.25);
     let davanti = { z: -1e9, x: 0, y: 0, w: 0 };
@@ -35,10 +38,12 @@ export function Giostra() {
   return (
     <section className="giostra" ref={sez} aria-labelledby="t-giostra" style={{ "--casa": `url(${base}/siti/casa_l.webp)`, "--sola": `url(${base}/siti/barbiere_l.webp)` } as CSSProperties}>
       <h2 id="t-giostra" className="solo-voce">Sito web o landing page</h2>
+      <span id="google" className="giostra-arrivo" />
       <div className="giostra-palco">
         <h3 className="giostra-parola"><span data-g="uno">Sito web</span></h3><h3 className="giostra-parola seconda"><span data-g="due">Landing page</span></h3>
         <p className="giostra-nota" data-g="t1">Tante pagine. Racconta tutto di te.</p><p className="giostra-nota" data-g="t2">Una pagina sola. Un solo obiettivo.</p>
         {pagine.map(([t, k]) => <div key={t} className={`carta ${k}`} aria-hidden="true"><b>{t}</b><i /><i /><i /><i /><div className="carta-ombra" /></div>)}
+        <Via comandi={via} />
         <div className="sola" data-g="sola" aria-hidden="true"><b>La tua offerta</b><span>Scrivimi</span><div className="sola-lampo" data-g="lampo" /></div>
       </div>
     </section>

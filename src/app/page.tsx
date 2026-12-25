@@ -1,11 +1,10 @@
-import { Film } from "@/componenti/Apertura";
+import { Film, Rivedi } from "@/componenti/Apertura";
 import { Contatti } from "@/componenti/Contatti";
 import { Piede, Testata } from "@/componenti/Cornice";
 import { Frasi } from "@/componenti/Frasi";
 import { Fulmine } from "@/componenti/Fulmine";
 import { Giostra } from "@/componenti/Giostra";
 import { Oggetto } from "@/componenti/Oggetto";
-import { Via } from "@/componenti/Via";
 import { Widget } from "@/componenti/Widget";
 import { base, contatti, domande, sito } from "@/contenuti";
 
@@ -33,7 +32,7 @@ export default function Pagina() {
           </picture>
           <div className="apertura-testo">
             <h1>Siti web e landing page per farti trovare su Google</h1>
-            <a className="bottone" href="#contatti">Raccontami la tua attività</a>
+            <div className="apertura-azioni"><a className="bottone" href="#contatti">Raccontami la tua attività</a><Rivedi /></div>
           </div>
         </section>
 
@@ -41,7 +40,6 @@ export default function Pagina() {
         <Widget />
 
         <Giostra />
-        <Via />
 
         <section className="contatti" id="contatti" aria-labelledby="t-contatti" data-filo="0.52,0.02" data-filo-t="0.975,0.01 0.975,0.6">
           <div className="contatti-testo"><h2 id="t-contatti">Tocca a te</h2><p>Dimmi cosa fai. Al resto penso io.</p><Contatti />
