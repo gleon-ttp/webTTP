@@ -5,8 +5,8 @@ Siti web e landing page. Sito statico in Next.js, senza database e senza server.
 ## Cambiare le cose
 - **Contatti, domande, testi per Google**: `src/contenuti.ts`. Un contatto vuoto compare come `[DA CONFERMARE]`.
 - **Testi della pagina**: `src/app/page.tsx`
-- **Scritte giganti "Il tuo sito"**: `src/componenti/TuoSito.tsx`
-- **Prova personalizzabile**: `src/componenti/Prova.tsx`
+- **Scritte giganti "Il tuo sito"**: `src/componenti/Frasi.tsx`
+- **Prova personalizzabile**: `src/componenti/Widget.tsx`
 - **Colori e spazi**: `src/app/globals.css`
 - **Film iniziale**: `public/film/pc.mp4` e `telefono.mp4`, con l'ultima immagine in `fine-pc.webp` e `fine-telefono.webp`
 

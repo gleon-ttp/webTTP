@@ -30,24 +30,8 @@ export const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const DA_CONFERMARE = "[DA CONFERMARE]";
 
 export const domande = [
-  {
-    d: "Mi garantisci il primo posto su Google?",
-    r: "No, e nessuno può farlo: l'ordine dei risultati lo decide Google. Posso costruire un sito che Google legge bene e che risponde a quello che i tuoi clienti cercano, e poi misurare come va.",
-  },
-  {
-    d: "Dopo quanto si comincia a comparire?",
-    r: "Di solito servono settimane, a volte mesi. Dipende da quanti altri si contendono la stessa ricerca nella tua zona. Una landing page collegata a un annuncio a pagamento invece riceve visite da quando l'annuncio parte.",
-  },
-  {
-    d: "Meglio un sito o una landing page?",
-    r: "Se vuoi farti trovare per più servizi, un sito. Se hai una sola offerta da spingere, una landing page. Possono anche lavorare insieme.",
-  },
-  {
-    d: "Devo scrivere io i testi?",
-    r: "No. Tu mi racconti il tuo lavoro come lo racconteresti a un cliente, io lo trasformo in pagine. Prima di pubblicare rileggi tutto tu.",
-  },
-  {
-    d: "Quanto costa?",
-    r: "[DA CONFERMARE] Il preventivo dipende da quante pagine servono e da quali materiali hai già.",
-  },
+  { d: "Mi porti primo su Google?", r: "Nessuno può garantirlo: decide Google. Io costruisco pagine che Google legge bene, poi misuriamo insieme come vanno." },
+  { d: "Dopo quanto si vede qualcosa?", r: "Di solito settimane, a volte mesi. Dipende da quanti si contendono la stessa ricerca nella tua zona." },
+  { d: "Devo scrivere io i testi?", r: "No. Mi racconti il tuo lavoro come a un cliente e li scrivo io. Prima di pubblicare rileggi tutto tu." },
+  { d: "Quanto costa?", r: "[DA CONFERMARE]" },
 ];
