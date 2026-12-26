@@ -22,7 +22,7 @@ function studio(renderer) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(power, power, power), side: THREE.DoubleSide }));
     m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
   }
-  const pm = new THREE.PMREMGenerator(renderer), tex = pm.fromScene(s, 0.03, 0.1, 100, { size: 512 }).texture;
+  const pm = new THREE.PMREMGenerator(renderer), tex = pm.fromScene(s, 0.03, 0.1, 100, { size: 256 }).texture;
   pm.dispose(); return tex;
 }
 
@@ -110,7 +110,7 @@ export class Viewer {
     // Tutto quello che la pagina può cambiare in ogni momento
     this.state = { mode: 'solid', section: 0, explode: 0, zoom: 1, reveal: null, inset: { top: 0, right: 0, bottom: 0, left: 0 } };
     const r = this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    r.localClippingEnabled = true; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.95;
+    r.debug.checkShaderErrors = false; r.localClippingEnabled = true; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.95;
     this.scene = new THREE.Scene(); this.scene.environment = studio(r);
     const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-3, 5, 6); this.scene.add(key);
     this.camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 90);
@@ -146,7 +146,7 @@ export class Viewer {
     // Fuori dallo schermo non si disegna niente: batteria e scorrimento ringraziano
     new IntersectionObserver((es) => { this.seen = es[es.length - 1].isIntersecting; }).observe(canvas); this.seen = true;
     let before = performance.now();
-    r.setAnimationLoop((t) => { const ms = max(t - before, 1); before = t; if (this.seen) this.frame(ms); });
+    r.setAnimationLoop((t) => { const ms = max(t - before, 1); before = t; if (this.seen && !this.paused && !this.brewing) this.frame(ms); });
   }
 
   // Materiale di un pezzo, uno solo per ogni descrizione
@@ -173,7 +173,7 @@ export class Viewer {
   show(id) { // mostra un oggetto da solo
     this.model = this.models[id]; this.ring.on = false;
     this.user.identity(); this.spin.set(0, 0, 0); this.goal = null; this.touched = false;
-    Object.assign(this, { quality: 1, pace: 16, idle: 16, count: 0, slow: 0, trial: null }); this.sharp = clamp(devicePixelRatio, 2, 3);
+    Object.assign(this, { quality: 1, pace: 16, idle: 16, count: 0, slow: 0, trial: null }); this.sharp = clamp(devicePixelRatio, 1.5, 2.5);
     this.source.request(id);
   }
   carousel(on = true) { const r = this.ring; r.on = on; if (on) { r.target = r.rot = this.ids.indexOf(this.model.id); r.speed = 0; this.front = null; } }
@@ -227,13 +227,16 @@ export class Viewer {
     }
     const cloud = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(at, 3)).setAttribute('fly', new THREE.BufferAttribute(fly, 4));
     add(new THREE.Points(cloud, this.mats.points), 'points').frustumCulled = false;
-    if (this.ready(d.id)) this.o.onready?.(d.id);
+    if (this.ready(d.id)) { // i materiali si compilano in disparte, senza fermare la pagina
+      this.brewing = true; const go = () => { this.brewing = false; this.fresh = true; this.o.onready?.(d.id); };
+      this.renderer.compileAsync(this.scene, this.camera).then(go, go);
+    }
   }
 
   resize() {
     const w = this.w = max(this.canvas.clientWidth, 1), h = this.h = max(this.canvas.clientHeight, 1);
-    this.ratio = clamp(devicePixelRatio, 1.5, 2.5); // in movimento
-    this.sharp = clamp(devicePixelRatio, 2, 3); // a scena ferma: è questo che toglie la sgranatura
+    this.ratio = clamp(devicePixelRatio, 1.25, 2); // in movimento
+    this.sharp = clamp(devicePixelRatio, 1.5, 2.5); // a scena ferma: è questo che toglie la sgranatura
     this.renderer.setPixelRatio(this.ratio); this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.fresh = true;
   }
@@ -380,7 +383,7 @@ export class Viewer {
 
   frame(ms) {
     const dt = min(ms / 1000, 0.05), v = this.state, n = this.now, k = this.reduced || this.fresh ? 1e4 : 5, { w, h } = this, i = v.inset;
-    this.time += dt; if (this.inbox.length) this.receive(this.inbox.shift()); // una mesh per fotogramma: tutte insieme si vedrebbe uno scatto
+    this.time += dt; if (this.inbox.length) { this.receive(this.inbox.shift()); if (this.brewing) return; } // una mesh per fotogramma: tutte insieme si vedrebbe uno scatto
     const W = max(w - i.left - i.right, 40), H = max(h - i.top - i.bottom, 40), ring = this.ring;
     n.ox = damp(n.ox, (i.left - i.right) / 2, k, dt); n.oy = damp(n.oy, (i.top - i.bottom) / 2, k, dt);
     if (ring.on) this.spinRing(dt);

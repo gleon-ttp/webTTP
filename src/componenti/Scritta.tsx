@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { base } from "@/contenuti";
+import { scena } from "./scena";
 import { dolce } from "./scorri";
 
 /** Misure prese dalla scena 3D del film: riquadri delle lettere, linea dell'orizzonte, apertura della camera. */
@@ -38,11 +39,15 @@ export function Scritta() {
     const u = (n: string) => g.getUniformLocation(prog, n), U = { sc: u("sc"), of: u("of"), cam: u("cam"), geo: u("geo"), premi: u("premi"), luce: u("luce"), onda: u("onda"), tinta: u("tinta") };
     g.uniform3fv(u("cx"), V.lettere.map((l) => (l[0] + l[1]) / 2)); g.uniform2f(u("tagli"), (V.lettere[0][1] + V.lettere[1][0]) / 2, (V.lettere[1][1] + V.lettere[2][0]) / 2);
     let sc = [1, 1], of = [0, 0], zoom = 1; const cam = [0, 0], vel = [0, 0], dito: { x: number; y: number } = { x: 0, y: 0 }; let conDito = 0, metaDito = 0;
-    const premi = [0, 0, 0], vp = [0, 0, 0], giu = [0, 0, 0], luce = [0, 0, 0], sopra = [0, 0, 0], onde = Array.from({ length: 4 }, () => ({ x: 0, t: -1, f: 0, c: 0 })); let prossima = 0;
-    const misura = () => { const W = el.clientWidth, H = el.clientHeight, d = Math.min(devicePixelRatio || 1, Math.sqrt(2.2e6 / (W * H))); c.width = W * d; c.height = H * d; g.viewport(0, 0, c.width, c.height); const k = Math.max(W / V.w, H / V.h); sc = [W / (V.w * k), H / (V.h * k)]; of = [(1 - sc[0]) * 0.5, (1 - sc[1]) * 0.3]; };
+    let qualita = 1, lento = 0, conta = 0; const premi = [0, 0, 0], vp = [0, 0, 0], giu = [0, 0, 0], luce = [0, 0, 0], sopra = [0, 0, 0], onde = Array.from({ length: 4 }, () => ({ x: 0, t: -1, f: 0, c: 0 })); let prossima = 0;
+    const misura = () => { const W = el.clientWidth, H = el.clientHeight, d = Math.min(devicePixelRatio || 1, Math.sqrt(2.2e6 / (W * H))) * qualita; c.width = W * d; c.height = H * d; g.viewport(0, 0, c.width, c.height); const k = Math.max(W / V.w, H / V.h); sc = [W / (V.w * k), H / (V.h * k)]; of = [(1 - sc[0]) * 0.5, (1 - sc[1]) * 0.3]; };
     const batti = (i: number, f: number) => { luce[i] = Math.max(luce[i], f); const o = onde[prossima++ % 4], l = V.lettere[i]; o.x = (l[0] + l[1]) / 2; o.t = 0; o.f = f; o.c = i; };
     const passo = (ora: number) => {
-      giro = 0; if (!vivo) return; const dt = Math.min(0.04, (ora - prima) / 1000 || 0.016); prima = ora; t += dt;
+      giro = 0; if (!vivo) return;
+      // mentre la pagina si sposta l'immagine resta com'è: tutta la potenza va alla transizione
+      if (scena.y !== null) { prima = ora; conta = lento = 0; if (vede) giro = requestAnimationFrame(passo); return; }
+      if (ora - prima < 200 && qualita > 0.55) { lento += ora - prima; if (++conta >= 40) { if (lento / conta > 22) { qualita -= 0.2; misura(); } conta = lento = 0; } }
+      const dt = Math.min(0.04, (ora - prima) / 1000 || 0.016); prima = ora; t += dt;
       // la corsa del film si spegne piano, poi resta un respiro
       zoom = 1.004 + 0.04 * (1 - Math.exp(-t / 1.5)); const calma = dolce(Math.min(1, t / 2.5)); conDito += (metaDito - conDito) * (1 - Math.exp(-dt * 4));
       const mx = Math.sin(t * 0.55) * 0.5 * calma * (1 - conDito) + dito.x * conDito, my = Math.sin(t * 0.38 + 1) * 0.35 * calma * (1 - conDito) + dito.y * conDito;

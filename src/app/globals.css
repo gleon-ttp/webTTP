@@ -50,11 +50,11 @@ h1 { font-size: clamp(38px, 4.9vw, 88px); line-height: 1.01; letter-spacing: -0.
 .frasi { position: relative; height: 300svh; }
 .palco { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .frase { position: absolute; z-index: 3; inset: 5svh 0 auto; height: 24svh; display: grid; place-items: center; font-family: var(--f-titoli); font-weight: 600; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
-.frase b { display: inline-block; font-weight: inherit; }
+.frase b { display: inline-block; font-weight: inherit; will-change: transform; }
 .strato { position: absolute; inset: -4svh 0; overflow: hidden; will-change: transform; } .strato > div { position: absolute; inset: 0; display: grid; place-items: center; will-change: transform; }
 .strato.b { font-family: var(--f-largo); font-weight: 850; color: #b3163f; letter-spacing: -0.05em; } .strato.c { font-family: var(--f-grazie); font-weight: 400; color: #14655a; letter-spacing: -0.02em; }
-.schermo { position: absolute; z-index: 2; inset: 0; transform-origin: 50% 0; overflow: hidden; background: #000; box-shadow: 0 40px 90px #10191e47; will-change: transform; }
-.velo { position: absolute; inset: 0; overflow: hidden; will-change: transform; box-shadow: 0 0 70px #0007; } .velo .sito { will-change: transform; }
+.schermo { position: absolute; z-index: 2; inset: 0; transform-origin: 50% 0; overflow: hidden; background: #000; box-shadow: 0 24px 48px #10191e40; will-change: transform; }
+.velo { position: absolute; inset: 0; overflow: hidden; will-change: transform; } .schermo .sito { will-change: transform; } .velo .sito-corpo { will-change: transform, opacity; }
 
 .sito { position: absolute; inset: 0; overflow: hidden; container-type: size; color: #fff; }
 .sito-foto { position: absolute; inset: 0; background: var(--l) 100% 50% / cover; }
@@ -104,6 +104,8 @@ h1 { font-size: clamp(38px, 4.9vw, 88px); line-height: 1.01; letter-spacing: -0.
 .cerca-voce.prima { box-shadow: 0 14px 40px #10191e26, 0 0 0 calc(var(--k, 0) * 3px) var(--arancio); }
 /* dopo l'invio la lente diventa un cerchio che gira e le righe vuote aspettano */
 .cerca-tasto > * { grid-area: 1 / 1; } .cerca-tasto u { width: 24px; height: 24px; border-radius: 50%; border: 3px solid #14070040; border-top-color: #140700; opacity: 0; } .carica .cerca-tasto u { opacity: 1; animation: gira 0.7s linear infinite; } .carica .cerca-tasto svg { opacity: 0; } @keyframes gira { to { rotate: 1turn; } } .carica .cerca-osso { animation: attende 0.8s ease-in-out infinite; } @keyframes attende { 50% { filter: brightness(1.07); } } .inviata .cerca-riga::after { opacity: 0; }
+/* mentre la pagina si sposta tutto il resto aspetta */
+.in-moto :is(.via-piano, .insegna b) { animation-play-state: paused !important; }
 /* Il negozio: un'immagine spenta, una con la sola insegna, una tutta accesa */
 .giostra-palco > .via-palco { position: absolute; z-index: 41; inset: 0; overflow: hidden; background: #05080d; color: var(--lampada); } .js .via-palco { visibility: hidden; }
 .via-piano { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max(100vw, 177.78svh); aspect-ratio: 16 / 9; } .via-piano :is(picture, img) { position: absolute; inset: 0; width: 100%; height: 100%; }

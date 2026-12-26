@@ -31,7 +31,7 @@ export function Via({ comandi }: { comandi: Ref<Comandi> }) {
     const s = m.current, giostra = () => sez.current?.closest<HTMLElement>(".giostra") ?? null, ferma = () => { cancelAnimationFrame(s.giro); s.giro = 0; };
     const disegna = (t: number) => {
       const el = sez.current, r = ric.current, palco = el?.parentElement; if (!el || !r || !palco) return;
-      const p = (q.current ??= Object.fromEntries(["cerca-titolo", "cerca-riga", "cerca-tasto", "cerca-voce", "insegna", "vetro", "via-accesa", "via-insegna", "via-testo"].map((n) => [n, [...palco.querySelectorAll<HTMLElement>(`.${n}`)]])));
+      const p = (q.current ??= Object.fromEntries(["cerca-titolo", "cerca-riga", "cerca-tasto", "cerca-voce", "insegna", "vetro", "via-accesa", "via-insegna", "via-spenta", "via-testo"].map((n) => [n, [...palco.querySelectorAll<HTMLElement>(`.${n}`)]])));
       const op = (e: HTMLElement, k: number) => { e.style.opacity = String(k); }, W = palco.clientWidth, H = palco.clientHeight;
       // le due pagine si fanno da parte
       const via = dolce(tratto(t, 0, 0.45)); palco.querySelectorAll<HTMLElement>(".sola").forEach((e, i) => { e.style.visibility = via >= 1 ? "hidden" : "visible"; op(e, 1 - via); e.style.transform = `translate3d(${(i ? 1 : -1) * posto.dx * (1 + via * 0.5)}px,${posto.y + via * H * 0.06}px,0) scale(${posto.z * (1 - via * 0.12)})`; });
@@ -46,6 +46,7 @@ export function Via({ comandi }: { comandi: Ref<Comandi> }) {
       else { const d = s.da ?? [H * 0.4, W * 0.1, H * 0.4, W * 0.1]; el.style.visibility = "visible"; op(el, tratto(apre, 0, 0.12)); el.style.clipPath = apre >= 1 ? "" : `inset(${d.map((x) => `${x * (1 - apre)}px`).join(" ")} round ${mix(12, 0, apre)}px)`; el.classList.toggle("viva", true); }
       // il negozio si accende: prima l'insegna, poi una vetrina alla volta, infine la luce invade la strada
       const a = t - ACCENDE, i = neon(a / 0.6); p["via-insegna"].forEach((e) => op(e, i)); op(p.insegna[0], i); p.vetro.forEach((e) => op(e, neon((a - 0.45 - Number(e.dataset.i) * 0.13) / 0.32))); p["via-accesa"].forEach((e) => op(e, dolce(tratto(a, 0.85, 1.45))));
+      const piena = a >= 1.45 ? "hidden" : ""; for (const n of ["via-spenta", "via-insegna", "vetro"]) p[n].forEach((e) => { e.style.visibility = piena; });
       const f = dolce(tratto(t, FINE - 0.65, FINE - 0.15)); p["via-testo"].forEach((e) => { e.style.visibility = f > 0 ? "visible" : "hidden"; op(e, f); e.style.transform = `translate3d(0,${(1 - f) * 30}px,0)`; });
     };
     let prima = 0, chiusa = false, sicura = 0 as unknown as ReturnType<typeof setTimeout>;

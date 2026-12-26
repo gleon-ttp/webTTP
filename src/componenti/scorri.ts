@@ -8,6 +8,7 @@ export const bloccata = () => chi.size > 0;
 /** forte: spegne anche lo slancio già partito sul telefono */
 export function blocca(nome: string, si: boolean, forte = true) {
   const prima = chi.size; if (si) chi.set(nome, forte); else chi.delete(nome);
+  if (nome === "regia") document.documentElement.classList.toggle("in-moto", si);
   document.documentElement.style.overflow = [...chi.values()].some(Boolean) && matchMedia("(pointer: coarse)").matches ? "hidden" : ""; if (!prima === !chi.size) return;
   if (chi.size) { addEventListener("wheel", no, { passive: false }); addEventListener("touchmove", no, { passive: false }); addEventListener("keydown", tasti); } else { removeEventListener("wheel", no); removeEventListener("touchmove", no); removeEventListener("keydown", tasti); }
 }
