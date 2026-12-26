@@ -42,9 +42,9 @@ h1 { font-size: clamp(38px, 4.9vw, 88px); line-height: 1.01; letter-spacing: -0.
 .film .sipario { display: block; position: fixed; inset: 0; z-index: 50; background: #020304; transition: opacity 0.6s; }
 .film .sipario.sfuma { opacity: 0; }
 .film body { overflow: hidden; }
-.sipario video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
-.sipario-barra { position: absolute; left: 50%; top: 50%; width: 180px; height: 2px; margin-left: -90px; background: #ffffff26; } .sipario-barra i { display: block; height: 100%; background: #b5d6ff; transform: scaleX(0); transform-origin: 0 50%; }
-.sipario .sipario-salta { position: absolute; right: var(--lato); bottom: 28px; font: 500 17px var(--f-testi); color: var(--lampada); background: #0a0d0ecc; border: 1px solid #f3efe866; border-radius: 4px; padding: 12px 20px; cursor: pointer; }
+.sipario video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.sipario picture, .sipario img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; } .sipario picture { animation: alba 0.8s ease-out both; } @keyframes alba { from { opacity: 0; } } .sipario.carico video { opacity: 0; }
+.sipario .sipario-salta { z-index: 1; position: absolute; right: var(--lato); bottom: 28px; font: 500 17px var(--f-testi); color: var(--lampada); background: #0a0d0ecc; border: 1px solid #f3efe866; border-radius: 4px; padding: 12px 20px; cursor: pointer; }
 
 /* Il fulmine del viaggio */
 .fulmine { position: fixed; inset: 0; z-index: 30; width: 100%; height: 100%; pointer-events: none; }
@@ -56,7 +56,7 @@ h1 { font-size: clamp(38px, 4.9vw, 88px); line-height: 1.01; letter-spacing: -0.
 .strato { position: absolute; inset: -4svh 0; overflow: hidden; will-change: transform; } .strato > div { position: absolute; inset: 0; display: grid; place-items: center; will-change: transform; }
 .strato.b { font-family: var(--f-largo); font-weight: 850; color: #b3163f; letter-spacing: -0.05em; } .strato.c { font-family: var(--f-grazie); font-weight: 400; color: #14655a; letter-spacing: -0.02em; }
 .schermo { position: absolute; z-index: 2; inset: 0; transform-origin: 50% 0; overflow: hidden; background: #000; box-shadow: 0 40px 90px #10191e47; will-change: transform; }
-.velo { position: absolute; inset: 0; overflow: hidden; will-change: transform; } .velo .sito { will-change: transform; }
+.velo { position: absolute; inset: 0; overflow: hidden; will-change: transform; box-shadow: 0 0 70px #0007; } .velo .sito { will-change: transform; }
 
 .sito { position: absolute; inset: 0; overflow: hidden; container-type: size; color: #fff; }
 .sito-foto { position: absolute; inset: 0; background: var(--l) 100% 50% / cover; }

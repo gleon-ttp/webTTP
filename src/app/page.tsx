@@ -5,6 +5,7 @@ import { Frasi } from "@/componenti/Frasi";
 import { Fulmine } from "@/componenti/Fulmine";
 import { Giostra } from "@/componenti/Giostra";
 import { Oggetto } from "@/componenti/Oggetto";
+import { Regia } from "@/componenti/Regia";
 import { Scritta } from "@/componenti/Scritta";
 import { base, contatti, domande, sito } from "@/contenuti";
 
@@ -23,6 +24,7 @@ export default function Pagina() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dati) }} />
       <Film />
       <Fulmine />
+      <Regia />
       <Testata />
       <main id="contenuto">
         <section className="apertura">

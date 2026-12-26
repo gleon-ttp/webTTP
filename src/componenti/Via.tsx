@@ -10,7 +10,7 @@ type Quadro = { f: [number, number, number][]; i: [number, number, number][] };
 type Dati = { n: number; urto: number; s: number[]; q: Quadro[] };
 const PRIMA = "La tua attività";
 /** vai: la landing page si carica e parte il viaggio. torna: si riavvolge. lascia: la scena esce dallo schermo. */
-export type Comandi = { vai: (dallAlto: boolean, letto: number, entra: (dt: number) => boolean) => void; salta: () => void; libera: () => void; torna: () => void; lascia: () => void; attivo: () => boolean };
+export type Comandi = { vai: (dallAlto: boolean, letto: number, entra: (dt: number) => boolean) => void; salta: () => void; libera: () => void; torna: () => void; lascia: () => void; sfuma: (k: number) => void; attivo: () => boolean };
 /** Le due pagine si caricano, poi la via resta ferma con la ricerca da leggere, e solo dopo parte il fulmine. */
 const CARICA = 1.05, PARTE = CARICA + 2.7, PASSO = 0.85, CERCA = "aperto il lunedì";
 /** Dove la giostra ha messo le due pagine affiancate. */
@@ -90,6 +90,7 @@ export function Via({ comandi }: { comandi: Ref<Comandi> }) {
       salta, libera: () => { if (chiusa) salta(); },
       vai: (dallAlto, letto, entra) => { if (s.giro) return; if (!dallAlto && s.t < 0) { arrivo(); return; } /* chi risale dai contatti ritrova il negozio acceso; chi scende rivede sempre il viaggio */ if (s.t < 0) { chiudi(); s.t = 0; s.pausa = Math.max(0.25, 1.9 - letto); s.entra = entra; s.attesa = s.attesa > 90 && !s.pronto ? 99 : 0; s.istante = 0; corsa = nuova(); if (film.current?.readyState) film.current.currentTime = 0; ultimo = 0; } else if (ultimo >= 4) { scena.capo = "via"; scena.traccia = null; return; } else if (corsa.chiesto && !corsa.aMano && film.current?.paused && !film.current.ended) film.current.play().catch(() => { corsa.aMano = true; }); prima = performance.now(); s.giro = requestAnimationFrame(passo); },
       torna: () => { if (s.t < 0 || chiusa) return; giostra()?.classList.remove("in-carica"); ferma(); film.current?.pause(); s.t = -1; s.origine = null; s.testi?.forEach((e) => { e.style.visibility = "hidden"; }); molla(); const el = sez.current; if (el) { el.style.opacity = el.style.visibility = ""; el.parentElement?.classList.remove("in-viaggio"); } },
+      sfuma: (k) => { const el = sez.current; if (!el || chiusa) return; ferma(); molla(); el.style.opacity = String(k); el.parentElement?.classList.remove("in-viaggio"); giostra()?.classList.remove("in-carica"); s.testi?.forEach((e) => { e.style.opacity = String(Math.max(0, k * 6 - 5)); }); },
       lascia: () => { if (chiusa) return; ferma(); film.current?.pause(); molla(); },
     };
   }, [carta, disegna]);
