@@ -1,4 +1,5 @@
 import { Film } from "@/componenti/Apertura";
+import { Domande } from "@/componenti/Domande";
 import { Contatti, Scrivimi } from "@/componenti/Contatti";
 import { Piede, Testata } from "@/componenti/Cornice";
 import { Frasi } from "@/componenti/Frasi";
@@ -43,7 +44,7 @@ export default function Pagina() {
 
         <section className="contatti" id="contatti" aria-labelledby="t-contatti">
           <div className="contatti-testo"><h2 id="t-contatti">Tocca a te</h2><p>Dimmi cosa fai. Al resto penso io.</p><Contatti />
-            <div className="domande">{domande.map((q) => <details key={q.d}><summary>{q.d}</summary><p>{q.r}</p></details>)}</div>
+            <Domande />
           </div>
           <Oggetto />
         </section>
