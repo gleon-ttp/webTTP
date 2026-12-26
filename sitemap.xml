@@ -2,20 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://gleon-ttp.github.io/webTTP/</loc>
-<lastmod>2026-12-20T00:00:00.000Z</lastmod>
-<changefreq>monthly</changefreq>
-<priority>1</priority>
+<lastmod>2026-12-25</lastmod>
 </url>
 <url>
-<loc>https://gleon-ttp.github.io/webTTP/privacy</loc>
-<lastmod>2026-12-20T00:00:00.000Z</lastmod>
-<changefreq>yearly</changefreq>
-<priority>0.2</priority>
+<loc>https://gleon-ttp.github.io/webTTP/privacy/</loc>
+<lastmod>2026-12-25</lastmod>
 </url>
 <url>
-<loc>https://gleon-ttp.github.io/webTTP/cookie</loc>
-<lastmod>2026-12-20T00:00:00.000Z</lastmod>
-<changefreq>yearly</changefreq>
-<priority>0.2</priority>
+<loc>https://gleon-ttp.github.io/webTTP/cookie/</loc>
+<lastmod>2026-12-25</lastmod>
 </url>
 </urlset>
