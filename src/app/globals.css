@@ -54,6 +54,8 @@ h1 { font-size: clamp(38px, 4.9vw, 88px); line-height: 1.01; letter-spacing: -0.
 .strato { position: absolute; inset: -4svh 0; overflow: hidden; will-change: transform; } .strato > div { position: absolute; inset: 0; display: grid; place-items: center; will-change: transform; }
 .strato.b { font-family: var(--f-largo); font-weight: 850; color: #b3163f; letter-spacing: -0.05em; } .strato.c { font-family: var(--f-grazie); font-weight: 400; color: #14655a; letter-spacing: -0.02em; }
 .schermo { position: absolute; z-index: 2; inset: 0; transform-origin: 50% 0; overflow: hidden; background: #000; box-shadow: 0 24px 48px #10191e40; will-change: transform; }
+/* su PC e iPad è uno schermo vero, quasi a tutta pagina */
+@media (min-width: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) { .frase { inset: 1.5svh 0 auto; height: 17svh; } .schermo { inset: 0 auto auto 2.5vw; width: 95vw; height: 76.5svh; } }
 .velo { position: absolute; inset: 0; overflow: hidden; will-change: transform; } .schermo .sito { will-change: transform; } .velo .sito-corpo { will-change: transform, opacity; }
 
 .sito { position: absolute; inset: 0; overflow: hidden; container-type: size; color: #fff; }
@@ -72,6 +74,14 @@ h1 { font-size: clamp(38px, 4.9vw, 88px); line-height: 1.01; letter-spacing: -0.
   .casa .sito-titolo { font-size: 14.4cqw; } .dolce .sito-titolo { font-size: 15.2cqw; } .barbiere .sito-titolo { font-size: 20cqw; }
   .sito-tasto { margin-top: 5cqw; padding: 3.6cqw 7cqw; font-size: max(18px, 6cqw); }
 }
+
+/* schermo quasi quadrato, l'iPad in verticale: titolo su una riga sola, così l'oggetto resta libero */
+@container (min-aspect-ratio: 3/4) and (max-aspect-ratio: 1/1) {
+  .sito-testa { padding: 4cqw 5cqw; } .sito-testa b { font-size: 3.4cqw; } .sito-testa span { display: flex; } .sito-testa i { font-size: 2.1cqw; }
+  .sito .sito-corpo { top: 9.5cqh; } .sito .sito-titolo { display: flex; gap: 0.26em; } .casa .sito-titolo { font-size: 8.6cqw; } .dolce .sito-titolo { font-size: 7.2cqw; } .barbiere .sito-titolo { font-size: 10cqw; }
+  .sito-tasto { margin-top: 2.4cqw; padding: 1.8cqw 4cqw; font-size: 3cqw; }
+}
+@container (min-aspect-ratio: 1/1) { .barbiere .sito-foto { background-position-y: 18%; } }
 
 /* Sito web, landing page: la giostra */
 .giostra { position: relative; height: 330svh; } .giostra-arrivo { position: absolute; top: 196svh; }
@@ -105,7 +115,7 @@ h1 { font-size: clamp(38px, 4.9vw, 88px); line-height: 1.01; letter-spacing: -0.
 /* dopo l'invio la lente diventa un cerchio che gira e le righe vuote aspettano */
 .cerca-tasto > * { grid-area: 1 / 1; } .cerca-tasto u { width: 24px; height: 24px; border-radius: 50%; border: 3px solid #14070040; border-top-color: #140700; opacity: 0; } .carica .cerca-tasto u { opacity: 1; animation: gira 0.7s linear infinite; } .carica .cerca-tasto svg { opacity: 0; } @keyframes gira { to { rotate: 1turn; } } .carica .cerca-osso { animation: attende 0.8s ease-in-out infinite; } @keyframes attende { 50% { filter: brightness(1.07); } } .inviata .cerca-riga::after { opacity: 0; }
 /* mentre la pagina si sposta tutto il resto aspetta */
-.in-moto :is(.via-piano, .insegna b) { animation-play-state: paused !important; }
+.in-moto :is(.via-piano, .insegna b), .in-moto .sito-tasto::before, .in-moto .sola > a::before { animation-play-state: paused !important; }
 /* Il negozio: un'immagine spenta, una con la sola insegna, una tutta accesa */
 .giostra-palco > .via-palco { position: absolute; z-index: 41; inset: 0; overflow: hidden; background: #05080d; color: var(--lampada); } .js .via-palco { visibility: hidden; }
 .via-piano { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max(100vw, 177.78svh); aspect-ratio: 16 / 9; } .via-piano :is(picture, img) { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -125,7 +135,7 @@ h1 { font-size: clamp(38px, 4.9vw, 88px); line-height: 1.01; letter-spacing: -0.
 
 .contatti { position: relative; padding: clamp(80px, 8vw, 140px) var(--lato); display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; min-height: 100svh; }
 .contatti h2 { font-size: clamp(56px, 8.4vw, 150px); line-height: 0.92; }  .contatti-testo > p { margin: 20px 0 32px; font-size: clamp(20px, 1.7vw, 28px); color: var(--tenue); }
-.oggetto { position: sticky; top: 13svh; align-self: start; aspect-ratio: 1; max-height: 74svh; width: 100%; display: grid; place-items: center; } .oggetto > * { grid-area: 1 / 1; min-width: 0; min-height: 0; } .oggetto svg { width: 62%; } .oggetto canvas { width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s; touch-action: none; cursor: grab; } .oggetto.pronto canvas { opacity: 1; } .oggetto.pronto svg { visibility: hidden; } .oggetto p { align-self: end; font-size: 16px; color: var(--tenue); pointer-events: none; }
+.oggetto { position: sticky; top: 13svh; align-self: start; aspect-ratio: 1; max-height: 74svh; width: 100%; display: grid; place-items: center; } .oggetto > * { grid-area: 1 / 1; min-width: 0; min-height: 0; } .oggetto svg { width: 62%; } .oggetto canvas { width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s; touch-action: none; cursor: grab; } .oggetto.pronto canvas { opacity: 1; } .oggetto img { width: 100%; height: 100%; object-fit: contain; transition: opacity 0.25s 0.3s; pointer-events: none; } .oggetto.pronto img { opacity: 0; } .oggetto p { align-self: end; font-size: 16px; color: var(--tenue); pointer-events: none; }
 .modulo { display: grid; gap: 20px; } .modulo fieldset { border: 0; padding: 0; min-width: 0; } .modulo legend, .modulo-campo { font-weight: 500; font-size: 17px; } .modulo legend { padding: 0; margin-bottom: 8px; }
 .modulo-scelte { display: flex; flex-wrap: wrap; gap: 8px; } .modulo-scelte label { position: relative; } .modulo-scelte input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .modulo-scelte span { display: block; padding: 12px 18px; border: 1px solid #10191e80; border-radius: 6px; background: #fff; font-weight: 500; } .modulo-scelte input:checked + span { background: var(--inchiostro); border-color: var(--inchiostro); color: #fff; } .modulo-scelte input:focus-visible + span { outline: 3px solid var(--arancio); outline-offset: 3px; }
 .modulo-campo { display: grid; gap: 8px; } .modulo-campo :is(input, textarea) { width: 100%; font: 400 18px/1.45 var(--f-testi); color: var(--inchiostro); background: #fff; border: 1px solid #10191e80; border-radius: 6px; padding: 13px 16px; resize: vertical; }
@@ -133,8 +143,9 @@ h1 { font-size: clamp(38px, 4.9vw, 88px); line-height: 1.01; letter-spacing: -0.
 .contatti .modulo-telefono { margin: 24px 0 0; font-size: 18px; }
 .sito-tasto, .sola > a { text-decoration: none; cursor: pointer; } .sito { isolation: isolate; } .sola-lampo, .carta-ombra { pointer-events: none; } :is(.sito-tasto, .sola > a)::after { content: ""; position: absolute; inset: -12px; } .sito-tasto { position: relative; } .sitino .sito-tasto { visibility: hidden; }
 /* respirano piano: si capisce che si toccano davvero */
-.sito-tasto, .sola > a { animation: respiro 2.2s ease-in-out infinite; } .casa .sito-tasto { --alone: #f6ead8; } .dolce .sito-tasto { --alone: #3a0713; } .barbiere .sito-tasto { --alone: #ff5a48; } .sola > a { --alone: #ff8a3d; }
-@keyframes respiro { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--alone) 65%, transparent), 0 0 0 0 color-mix(in srgb, var(--alone) 0%, transparent); filter: brightness(1); } 55% { box-shadow: 0 0 0 0.55em color-mix(in srgb, var(--alone) 22%, transparent), 0 0 1.8em 0.3em color-mix(in srgb, var(--alone) 60%, transparent); filter: brightness(1.12); } }
+.casa .sito-tasto { --alone: #f6ead8; } .dolce .sito-tasto { --alone: #3a0713; } .barbiere .sito-tasto { --alone: #ff5a48; } .sola > a { --alone: #ff8a3d; }
+/* il bagliore è già pronto e cambia solo la trasparenza: così non si ridisegna niente */
+:is(.sito-tasto, .sola > a)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 0.5em color-mix(in srgb, var(--alone) 28%, transparent), 0 0 1.8em 0.3em color-mix(in srgb, var(--alone) 65%, transparent); animation: respiro 2.2s ease-in-out infinite; } @keyframes respiro { 0%, 100% { opacity: 0; } 55% { opacity: 1; } }
 /* Il pulsante sempre a portata: a destra; durante il viaggio "Salta" sta a sinistra */
 .scrivimi { position: fixed; z-index: 45; right: var(--lato); bottom: calc(24px + env(safe-area-inset-bottom)); box-shadow: 0 10px 30px #10191e59; opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity 0.3s, visibility 0.3s, transform 0.3s var(--curva), background-color 0.18s; } .scrivimi.vista { opacity: 1; visibility: visible; transform: none; }
 
@@ -153,7 +164,7 @@ h1 { font-size: clamp(38px, 4.9vw, 88px); line-height: 1.01; letter-spacing: -0.
   .apertura-testo { display: block; } .apertura-testo h1 { margin-bottom: 20px; } .apertura-testo .bottone { display: block; text-align: center; }
   .via-fine { inset: 11svh var(--lato) auto; }
 }
-@media (max-aspect-ratio: 4/5) { .frase { inset: 7svh 0 auto; height: 18svh; } }
+@media (max-aspect-ratio: 4/5) and (max-width: 599px) { .frase { inset: 7svh 0 auto; height: 18svh; } }
 /* Senza movimento o senza JavaScript: tutto acceso e fermo */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } .frasi { height: auto; } .palco { position: relative; height: auto; padding: 72px var(--lato); display: grid; gap: 24px; } .frase, .strato { position: static; visibility: visible; display: block; height: auto; padding: 0; font-size: 11vw; } .frase span { font-size: 9.4vw !important; } .giostra { height: auto; } .giostra-palco { position: static; height: auto; display: block; padding: 72px var(--lato); } .giostra .giostra-scritta { position: static; justify-items: start; text-align: left; } .giostra .giostra-parola { font-size: 13vw; } .js .seconda .giostra-parola > span { transform: none; } .giostra .terza { display: none; } .js .giostra-nota { opacity: 1; margin: 8px 0 40px; } .carta, .js .sola, .sola { display: none; } .giostra-palco { display: flex; flex-direction: column; } .giostra-palco > .via-palco { position: relative; order: 5; height: 100svh; align-self: stretch; margin: 48px calc(var(--lato) * -1) 0; visibility: visible; } .cerca { display: none; } .js .via-piano :is(.via-accesa, .insegna) { opacity: 1; } .js .via-fine, .via-fine { display: grid; visibility: visible; } .strato > div { position: static; display: block; } .strato.b, .strato.c, .velo { display: none; } .schermo { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; order: 9; } }
 @media (scripting: none) { .frasi { height: auto; } .palco { position: relative; height: auto; padding: 72px var(--lato); display: grid; gap: 24px; } .frase, .strato { position: static; visibility: visible; display: block; height: auto; padding: 0; font-size: 11vw; } .frase span { font-size: 9.4vw !important; } .giostra { height: auto; } .giostra-palco { position: static; height: auto; display: block; padding: 72px var(--lato); } .giostra .giostra-scritta { position: static; justify-items: start; text-align: left; } .giostra .giostra-parola { font-size: 13vw; } .js .seconda .giostra-parola > span { transform: none; } .giostra .terza { display: none; } .js .giostra-nota { opacity: 1; margin: 8px 0 40px; } .carta, .js .sola, .sola { display: none; } .giostra-palco { display: flex; flex-direction: column; } .giostra-palco > .via-palco { position: relative; order: 5; height: 100svh; align-self: stretch; margin: 48px calc(var(--lato) * -1) 0; visibility: visible; } .cerca { display: none; } .js .via-piano :is(.via-accesa, .insegna) { opacity: 1; } .js .via-fine, .via-fine { display: grid; visibility: visible; } .strato > div { position: static; display: block; } .strato.b, .strato.c, .velo { display: none; } .schermo { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; order: 9; } }

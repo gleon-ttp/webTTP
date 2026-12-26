@@ -228,7 +228,7 @@ export class Viewer {
     const cloud = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(at, 3)).setAttribute('fly', new THREE.BufferAttribute(fly, 4));
     add(new THREE.Points(cloud, this.mats.points), 'points').frustumCulled = false;
     if (this.ready(d.id)) { // i materiali si compilano in disparte, senza fermare la pagina
-      this.brewing = true; const go = () => { this.brewing = false; this.fresh = true; this.o.onready?.(d.id); };
+      this.brewing = true; const go = () => { this.brewing = false; this.fresh = true; M.size = 1; this.frame(16); this.o.onready?.(d.id); };
       this.renderer.compileAsync(this.scene, this.camera).then(go, go);
     }
   }

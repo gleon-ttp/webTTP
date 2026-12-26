@@ -46,10 +46,15 @@ export function Regia() {
     const muove = (e: TouchEvent) => { if (e.touches.length > 1 || !e.cancelable) return; e.preventDefault(); const dy = y0 - e.touches[0].clientY; if (scattato || Math.abs(dy) < 12 || Math.abs(dy) < Math.abs(x0 - e.touches[0].clientX)) return; scattato = true; chiedi(dy > 0); };
     const su = () => { tocco = false; };
     const rota = (e: WheelEvent) => { if (e.ctrlKey) return; e.preventDefault(); const ora = performance.now(), d = Math.abs(e.deltaY), nuovo = ora - rotella > 120 || d > forza * 1.4 + 4 || (ora - finita > 600 && d >= 40); rotella = ora; forza = d; if (d < 2 || !nuovo || scena.y !== null || bloccata()) return; chiedi(e.deltaY > 0); };
-    const segna = () => { rotella = performance.now(); };
+    // nei contatti si scorre liberi: salendo ci si ferma in cima, e solo il gesto dopo riporta al negozio
+    let mira = 0; const segna = (e: WheelEvent) => {
+      const ora = performance.now(), alto = cima(co), d = e.deltaY * (e.deltaMode === 1 ? 32 : 1); if (e.ctrlKey || scena.y !== null) return void (rotella = ora);
+      mira = (ora - rotella < 250 ? mira : scrollY) + d; if (d < 0 && scrollY <= alto + 4) { e.preventDefault(); const nuovo = ora - rotella > 300; rotella = ora; forza = Math.abs(d); if (nuovo && !bloccata()) chiedi(false); return; }
+      rotella = ora; forza = Math.abs(d); if (d < 0 && mira <= alto + 4 && !bloccata()) { e.preventDefault(); mira = alto; scrollTo({ top: alto, behavior: "smooth" }); }
+    };
     const tasto = (e: KeyboardEvent) => { if (!TASTI.includes(e.key) || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement).closest("input, textarea, button, summary, select")) return; const g = !["ArrowUp", "PageUp"].includes(e.key) && !(e.key === " " && e.shiftKey), y = scrollY, f = tappe()[FINE].y; if (g ? y >= f - 4 : y > f + 4) return; e.preventDefault(); if (!e.repeat) chiedi(g); };
     for (const e of [ap, fr, gi]) { e.addEventListener("touchstart", giu, { passive: true }); e.addEventListener("touchmove", muove, { passive: false }); e.addEventListener("wheel", rota, { passive: false }); }
-    co.addEventListener("wheel", segna, { passive: true }); for (const n of ["touchend", "touchcancel"]) addEventListener(n, su, { passive: true }); addEventListener("keydown", tasto); addEventListener("scroll", scorre, { passive: true }); addEventListener("resize", assesta);
+    co.addEventListener("wheel", segna, { passive: false }); for (const n of ["touchend", "touchcancel"]) addEventListener(n, su, { passive: true }); addEventListener("keydown", tasto); addEventListener("scroll", scorre, { passive: true }); addEventListener("resize", assesta);
     return () => { cancelAnimationFrame(giro); clearTimeout(attesa); scena.y = null; blocca("regia", false); for (const e of [ap, fr, gi]) { e.removeEventListener("touchstart", giu); e.removeEventListener("touchmove", muove); e.removeEventListener("wheel", rota); } co.removeEventListener("wheel", segna); for (const n of ["touchend", "touchcancel"]) removeEventListener(n, su); removeEventListener("keydown", tasto); removeEventListener("scroll", scorre); removeEventListener("resize", assesta); };
   }, []);
   return null;
