@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, type CSSProperties } from "react";
 import { base } from "@/contenuti";
-import { scena } from "./Fulmine";
+import { scena } from "./scena";
 import { Sito } from "./Sito";
 import { coppia, posto, Via, type Comandi } from "./Via";
 import { dolce, mix, tratto, useScorri } from "./scorri";

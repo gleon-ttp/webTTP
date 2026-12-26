@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#0a0d0e", colorScheme: "light" };
 
 /** Prima che la pagina si disegni: decide se far partire il film (una volta per visita, mai con "riduci movimento"). */
-const avvio = `(function(){var d=document.documentElement;d.classList.add("js");try{var c=navigator.connection||{};if(location.pathname==="${base}/"&&!location.hash&&!sessionStorage.getItem("ttp-film")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!c.saveData)d.classList.add("film")}catch(e){}})()`;
+const avvio = `(function(){var d=document.documentElement;d.classList.add("js");try{var c=navigator.connection||{};if(location.pathname==="${base}/"&&!location.hash&&!sessionStorage.getItem("ttp-film")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!c.saveData){d.classList.add("film");window.ttpFilm=fetch("${base}/film/"+(innerWidth/innerHeight<0.8?"telefono":"pc")+".mp4").catch(function(){return null})}}catch(e){}})()`;
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

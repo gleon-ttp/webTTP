@@ -1,5 +1,5 @@
 import { useEffect, type RefObject } from "react";
-import { scena } from "./Fulmine";
+import { scena } from "./scena";
 
 /* La pagina si ferma finché almeno una scena lo chiede */
 const chi = new Map<string, boolean>(), no = (e: Event) => { if (e.cancelable) e.preventDefault(); };

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { scena } from "./Fulmine";
+import { scena } from "./scena";
 import { blocca, bloccata, dolce, mix, TASTI } from "./scorri";
 
 type Tappa = { y: number; sec: number; piana?: boolean };

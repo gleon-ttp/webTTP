@@ -6,7 +6,7 @@ import { avanza, nuova, prepara } from "./motore";
 
 type Stato = "carico" | "corre" | "sfuma" | "chiuso";
 
-/** Il film iniziale, sopra alla pagina che è già tutta lì sotto. Si apre subito sulla Terra, un'immagine leggerissima che è il primo fotogramma, e il video parte da lì mentre si sta ancora scaricando: nessuna attesa da mostrare. Una volta per visita. */
+/** Il film iniziale, sopra alla pagina che è già tutta lì sotto. Si apre subito sulla Terra, un'immagine leggerissima che è il primo fotogramma, e il video parte da lì appena è arrivato tutto: nessuna barra, e a metà non si può fermare. Una volta per visita. */
 export function Film() {
   const video = useRef<HTMLVideoElement>(null), [stato, setStato] = useState<Stato>("carico"), nato = useRef(0);
   const giro = useRef(0), finito = useRef(false), chiudi = useCallback(() => { if (finito.current) return; finito.current = true; cancelAnimationFrame(giro.current); try { sessionStorage.setItem("ttp-film", "1"); } catch {} video.current?.pause(); setStato("sfuma"); dispatchEvent(new Event("ttp-arrivo")); /* la scena sotto riparte dalla stessa immagine, senza fermarsi */ setTimeout(() => { document.documentElement.classList.remove("film"); setStato("chiuso"); }, 700); }, []);
@@ -17,13 +17,14 @@ export function Film() {
     cancelAnimationFrame(giro.current); setTimeout(() => { prima = performance.now(); giro.current = requestAnimationFrame(passo); }, Math.max(0, 700 - (performance.now() - nato.current)));
   }, [chiudi]);
   const carica = useCallback(async () => {
-    const v = video.current; if (!v || v.src) return; nato.current = performance.now(); prepara(v); const url = `${base}/film/${innerWidth / innerHeight < 0.8 ? "telefono" : "pc"}.mp4`;
-    // prima strada: il video si guarda mentre arriva
-    const subito = await new Promise<boolean>((si) => { const no = setTimeout(() => si(false), 2500); v.oncanplay = () => { clearTimeout(no); si(true); }; v.onerror = () => { clearTimeout(no); si(false); }; v.preload = "auto"; v.src = url; v.load(); v.play().catch((e: DOMException) => { if (e.name === "NotAllowedError") { clearTimeout(no); si(false); } }); /* con il risparmio energetico il telefono dice subito di no */ });
-    v.oncanplay = v.onerror = null; v.pause(); if (finito.current) return; if (subito) { v.onerror = chiudi; return parti(); }
-    // seconda strada, per risparmio energetico o reti particolari: lo si scarica intero, sempre sulla Terra ferma
-    const stop = new AbortController(), ferma = setTimeout(() => stop.abort(), 7000);
-    try { const r = await fetch(url, { signal: stop.signal }); if (!r.ok) throw new Error("film"); const b = await r.blob(); clearTimeout(ferma); if (finito.current) return; v.onerror = chiudi; v.src = URL.createObjectURL(new Blob([b], { type: "video/mp4" })); v.load(); parti(); } catch { clearTimeout(ferma); chiudi(); }
+    const v = video.current; if (!v || v.src) return; nato.current = performance.now(); prepara(v); const stop = new AbortController(); let ferma = setTimeout(() => stop.abort(), 6000);
+    try {
+      // lo scaricamento è già partito in cima alla pagina (vedi layout); si aspetta che ci sia tutto, così a metà non si può fermare
+      const pronto = (window as { ttpFilm?: Promise<Response | null> }).ttpFilm, r = (pronto && (await Promise.race([pronto, new Promise<null>((si) => setTimeout(() => si(null), 6000))]))) || (await fetch(`${base}/film/${innerWidth / innerHeight < 0.8 ? "telefono" : "pc"}.mp4`, { signal: stop.signal }));
+      if (!r.ok || !r.body) throw new Error("film"); const pezzi: BlobPart[] = [], l = r.body.getReader(); stop.signal.addEventListener("abort", () => void l.cancel().catch(() => {}));
+      for (;;) { const { done, value } = await l.read(); if (done) break; pezzi.push(value); clearTimeout(ferma); ferma = setTimeout(() => stop.abort(), 5000); }
+      clearTimeout(ferma); if (stop.signal.aborted) throw new Error("rete"); if (finito.current) return; v.onerror = chiudi; v.src = URL.createObjectURL(new Blob(pezzi, { type: "video/mp4" })); v.load(); parti();
+    } catch { clearTimeout(ferma); chiudi(); }
   }, [parti, chiudi]);
   useEffect(() => {
     const d = document.documentElement, tasto = (e: KeyboardEvent) => { if (e.key === "Escape" && d.classList.contains("film")) chiudi(); };
