@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 /** Il fulmine disegnato sopra la pagina. Si accende solo nel viaggio: capo dice chi lo guida, traccia dove passa (coordinate dello schermo). */
 type Traccia = { p: [number, number, number][]; forza: number };
-export const scena: { capo: string; traccia: Traccia | null; salto: boolean } = { capo: "", traccia: null, salto: false };
+export const scena: { capo: string; traccia: Traccia | null; salto: boolean; corre: boolean } = { capo: "", traccia: null, salto: false, corre: false };
 
 const caso = (a: number, b: number) => { let h = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 /* Rumore spezzato lungo il filo e morbido nel tempo: è quello che lo fa sembrare corrente vera */

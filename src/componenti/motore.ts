@@ -12,12 +12,12 @@ export function avanza(v: HTMLVideoElement, c: Corsa, dt: number, lungo: number)
   if (!c.chiesto) { c.chiesto = true; v.currentTime = 0; v.play().catch(() => { c.aMano = true; }); return 0; }
   if (c.aMano) {
     // se nemmeno così arriva un'immagine, si rinuncia
-    if (v.readyState < 2) { c.fermoDa += dt; if (c.fermoDa > 2) c.rotto = true; } else { c.fermoDa = 0; c.istante = Math.min(lungo, c.istante + dt); }
+    if (v.readyState < 2) { c.fermoDa += dt; if (c.fermoDa > 2) c.rotto = true; } else { c.fermoDa = 0; c.istante = Math.min(lungo, c.istante + dt * v.playbackRate); }
     if (!v.seeking) v.currentTime = Math.min(c.istante + 0.001, lungo - 0.02);
     return c.istante;
   }
   if (v.ended) return (c.istante = lungo);
   const ora = v.currentTime; c.fermoDa = ora > c.istante - 0.3 && ora > 0 && !v.paused ? 0 : c.fermoDa + dt; if (c.fermoDa > 0.7) { c.aMano = true; c.fermoDa = 0; }
   // si segue l'orologio del video, addolcito tra un fotogramma e l'altro
-  return (c.istante = Math.min(lungo, Math.abs(ora - c.istante) > 0.12 ? ora : c.istante + dt + (ora - c.istante) * 0.12));
+  return (c.istante = Math.min(lungo, Math.abs(ora - c.istante) > 0.12 ? ora : c.istante + dt * v.playbackRate + (ora - c.istante) * 0.12));
 }

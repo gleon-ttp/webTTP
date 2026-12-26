@@ -7,6 +7,9 @@ import { Sito } from "./Sito";
 /* Molla: arriva, supera di poco e si ferma */
 const molla = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.exp(-6.5 * x) * Math.cos(9 * x) * (1 - x));
 
+/** Tre vestiti, tre fermate: si vedono tutti, anche scorrendo di slancio. */
+const REGIA = { nome: "frasi", velocita: 0.42, fermate: [[0.17, 0.5], [0.57, 0.7], [0.95, 0.7]] } as const;
+
 /** Una parola e un sito: mentre si scorre cambiano vestito insieme, due volte. */
 export function Frasi() {
   const sez = useRef<HTMLElement>(null), pezzi = useRef<{ q: Record<string, HTMLElement>; lettere: HTMLElement[] } | null>(null);
@@ -32,7 +35,7 @@ export function Frasi() {
     tenda(q.pa, oltre(xa, a), a < 1); tenda(q.pb, b > 0 ? oltre(xb, b) : da(xa, a), a > 0 && b < 1); tenda(q.pc, da(xb, b), b > 0);
     tenda(q.sb, da(dentro(xa), a), a > 0 && b < 1); tenda(q.sc, da(dentro(xb), b), b > 0);
   }, []);
-  useScorri(sez, disegna);
+  useScorri(sez, disegna, REGIA);
 
   return (
     <section className="frasi" id="il-tuo-sito" ref={sez} aria-labelledby="t-frasi">
